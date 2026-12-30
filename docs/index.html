@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111115">
+  <meta name="description" content="Экипировка для 40 специализаций WoW Midnight. Второй сезон, патч 12.1.7. Общий BiS, М+, рейды, крафт, катализатор и чек-листы с иконками.">
+  <title>BiS для всех специализаций | WoW Midnight, 2-й сезон</title>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="WoW Midnight · BiS для всех 40 специализаций">
+  <meta property="og:description" content="2-й сезон · Выбери спек, посмотри добычу с боссов и из ключей и отметь собранные вещи.">
+  <meta property="og:image" content="https://dedmazay321.github.io/midnight-bis-s2/img/art/warrior-3.jpg">
+  <meta property="og:image:alt" content="Классовый комплект воина во втором сезоне Midnight">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" type="image/jpeg" href="img/fury.jpg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="gear.js"></script>
+  <link rel="stylesheet" href="classes.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="specs.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="sheets.js"></script>
+  <script defer src="share.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+ <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></symbol>
+ <symbol id="i-axes" viewBox="0 0 32 32"><g fill="currentColor" stroke="none"><path d="M25 2.5 29 6.5 26.7 8.8 22.8 4.9ZM21.3 5.8l5 5L8.7 28.5 4 29.8l1.5-4.9 6.9-6.9 3.6 3.4 8-8-4.8-5.3ZM19.1 3.5a11 11 0 0 0-5.9 3.1l6.5 6.7a9.2 9.2 0 0 1 4.4-4.6Zm6.5 5.8a9.1 9.1 0 0 0-4.3 4.8l4.6 4.8a13 13 0 0 0 3-6.7Z"/><path d="m3 6.7 4.2-4.2 1.7 1.8-4.2 4.2ZM6 10l4.4-4.4 18 18.2 1.2 5.8-5.8-1.6ZM11.5 3.1 18 5.6l-5.7 5.8-4.6-4.6ZM3.2 11.6l3.9-3.9 4.6 4.7-5.6 5.7a14.6 14.6 0 0 1-2.9-6.5Z"/></g></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+ <symbol id="i-mark" viewBox="0 0 24 24"><path d="M4.6 12.4 10 18l9.8-12"/></symbol>
+ <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="i-download" viewBox="0 0 24 24"><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4M12 3v12m-5-5 5 5 5-5"/></symbol>
+ <symbol id="i-bag" viewBox="0 0 24 24"><path d="M7.5 6V4a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v2M5 8v-1a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v1l2 11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM5 11h14M11 11v3h2v-3"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+ <symbol id="i-raid" viewBox="0 0 24 24"><path d="m9 10-1 1m7-1 1 1M9 20H7v-4l-3-2V9a8 8 0 1 1 16 0v5l-3 2v4h-2m-5-2v3m4-3v3m-2-8-1 2h2Z"/></symbol>
+ <symbol id="i-key" viewBox="0 0 24 24"><path d="M12.5 14a6 6 0 1 0-2.6-2.6L2.5 19v2.5h4V19H9v-2.5h1.2Z"/><circle cx="16.5" cy="7.5" r="1"/></symbol>
+ <symbol id="i-craft" viewBox="0 0 24 24"><path d="M2 5h20l-3 6-5 1v3l4 4v1H6v-1l4-4v-3C5 12 3 9 2 5Zm9 3h7"/></symbol>
+ <symbol id="i-all" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+ <symbol id="i-helm" viewBox="0 0 24 24"><path d="M4 13V9a8 8 0 0 1 16 0v4l-1 7-5 2v-7l4-3-6 1-6-1 4 3v7l-5-2ZM12 1v7"/></symbol>
+ <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 3h13a2 2 0 0 1 2 2v3h-5V5c0-2 3-2 3-2M5 16V6a3 3 0 0 1 3-3m8 5v10a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3v-1h9v1a3 3 0 0 0 3 3M8 8h5m-5 4h5"/></symbol>
+ <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3ZM19 2v4m-2-2h4"/></symbol>
+</svg>
+<a class="jump" href="#inventory">К списку вещей</a>
+<div class="topband">
+  <div class="frame bar">
+    <div class="brand"><svg aria-hidden="true" class="sigil"><use href="#i-axes"/></svg><strong>WoW <span>Midnight</span></strong><span class="divider"></span><span class="season">2-й сезон</span></div>
+    <div class="barlinks">
+      <button id="openSpecs" class="basic" aria-haspopup="dialog" title="Выбрать класс и специализацию"><img id="currentIcon" alt="" width="24" height="24"><span>Выбрать спек</span><svg aria-hidden="true"><use href="#i-down"/></svg></button>
+      <button class="bare" id="openGuide" aria-label="Гайд" title="Гайд по специализации"><svg aria-hidden="true"><use href="#i-scroll"/></svg><span>Гайд</span></button>
+      <button class="basic" id="openDownloads" aria-label="Скачать" title="Скачать памятки"><svg aria-hidden="true"><use href="#i-download"/></svg><span>Скачать</span></button>
+    </div>
+  </div>
+</div>
+<header class="banner">
+  <div class="frame hero">
+    <div class="heroimg" aria-hidden="true"><img id="heroArt" alt="" fetchpriority="high"></div>
+    <div class="herotext">
+      <div class="kicker" id="kicker"><b>ВОИН</b><i></i> НЕИСТОВСТВО <i></i> PvE</div>
+      <h1 id="pageTitle">BiS для фури-воина</h1>
+      <p class="patch">Патч 12.1.7 <i></i> Обновлено 30 декабря 2026</p>
+    </div>
+    <button class="look" id="appearance"><svg aria-hidden="true"><use href="#i-helm"/></svg><span>Облик комплекта</span></button>
+  </div>
+</header>
+<nav class="switcher" aria-label="Выбор комплекта">
+  <div class="frame tabs">
+    <button data-set="0" aria-pressed="true"><svg aria-hidden="true"><use href="#i-all"/></svg>Общий BiS</button>
+    <button data-set="1" aria-pressed="false"><svg aria-hidden="true"><use href="#i-key"/></svg>М+ и крафт</button>
+    <button data-set="2" aria-pressed="false"><svg aria-hidden="true"><use href="#i-raid"/></svg>Рейды и крафт</button>
+    <button class="shareBuild" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-share"/></svg>Поделиться</button>
+  </div>
+</nav>
+<main class="frame grid">
+ <section id="inventory" tabindex="-1" aria-label="Экипировка">
+   <div class="tools">
+     <label class="field"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="query" type="search" enterkeyhint="search" placeholder="Предмет, слот или босс" aria-label="Поиск по предмету, слоту, боссу или подземелью на русском и английском"></label>
+     <label class="sort"><span class="sr">Группировка</span><select id="sort"><option value="slot">По слотам</option><option value="place">По месту добычи</option></select><svg aria-hidden="true"><use href="#i-down"/></svg></label>
+     <label class="missing"><input id="needed" type="checkbox"><span>Только нужное</span></label>
+   </div>
+   <div class="mobileprogress"><span id="smallProgress"></span><div class="meter"><div id="smallMeter"></div></div><button id="mobileFarm">Где фармить</button><button class="shareBuild" aria-label="Поделиться" title="Поделиться сборкой" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-share"/></svg></button></div>
+   <div id="notice"></div>
+   <div id="status" class="sr" role="status" aria-live="polite"></div>
+   <div id="inventoryRows"></div>
+   <noscript><p>Чтобы отмечать добычу, включите JavaScript. Можно также открыть <a href="Fury-Midnight-S2.pdf">список в PDF</a>.</p><img src="Fury-BiS.png" style="width:100%" alt="Общий комплект с иконками предметов"></noscript>
+ </section>
+ <aside>
+   <section class="progress pane">
+     <div class="between"><span class="over">МОЯ ЭКИПИРОВКА</span><button class="reset" id="reset" disabled>Сбросить</button></div>
+     <div class="total"><b id="count">0</b><span id="denominator">/ 16</span><span id="pc">0%</span></div>
+     <div class="meter"><div id="meter"></div></div>
+     <p id="saver">Отметки сохраняются для каждого спека в этом браузере.</p>
+   </section>
+   <section class="pane routes" id="routes">
+     <h2><svg aria-hidden="true"><use href="#i-pin"/></svg>Где фармить</h2>
+     <div id="farmList"></div>
+   </section>
+   <section class="pane memo">
+     <h2>С чего начать</h2>
+     <div id="first"></div>
+     <button id="more"><svg aria-hidden="true"><use href="#i-scroll"/></svg>Комплект и крафт</button>
+   </section>
+ </aside>
+</main>
+<footer class="frame">
+  <div><strong>Источники</strong><span id="credits"></span></div>
+  <p id="footnote">Ориентир для PvE в сезоне 2. При разнице в уровне вещей проверьте свой комплект в <a href="https://www.raidbots.com/simbot/topgear" target="_blank" rel="noopener noreferrer">Raidbots</a>.</p>
+  <p>Иконки и доспехи © Blizzard Entertainment. Изображения из <a href="https://www.wowhead.com/ru/" target="_blank" rel="noopener noreferrer">Wowhead</a> и <a href="https://www.method.gg/guides" target="_blank" rel="noopener noreferrer">Method</a>.</p>
+</footer>
+<dialog id="modal" aria-labelledby="modalTitle">
+  <div class="modalhead"><h2 id="modalTitle"></h2><button class="close" id="close" aria-label="Закрыть"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div id="modalBody"></div>
+</dialog>
+<div id="undo" hidden><span>Отметка сохранена</span><button id="undoBtn">Отменить</button></div>
+</body></html>
