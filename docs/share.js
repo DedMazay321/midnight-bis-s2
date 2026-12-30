@@ -1,7 +1,9 @@
 'use strict';
 function shareBuild(){
   // Share only the public page, the spec slug and the selected mode.
-  const link=new URL('./',window.location.href);
+  const link=location.protocol==='file:'
+    ? new URL('https://dedmazay321.github.io/midnight-bis-s2/')
+    : new URL('./',window.location.href);
   link.searchParams.set('spec',slug);
   link.hash=keys[mode];
   const title=hero.ru+' · '+sp.ru;

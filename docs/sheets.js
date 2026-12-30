@@ -1,4 +1,18 @@
 'use strict';
+// In a downloaded ZIP each file may have a separate opaque origin. Use
+// the inline icons only for local image export, never for normal web visits.
+let offlineArtwork;
+function printIcons(){
+  if(location.protocol!=='file:')return Promise.resolve({});
+  if(!offlineArtwork)offlineArtwork=new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src='download-icons.js';
+    script.onload=()=>resolve(window.bisPrintIcons);
+    script.onerror=()=>{offlineArtwork=null;reject(new Error('Missing local illustrations'))};
+    document.head.appendChild(script);
+  });
+  return offlineArtwork;
+}
 function fileList(){
   const files=[{type:'PDF',file:'pdf/'+slug+'.pdf',text:'Все три сборки',info:'3 страницы с активными ссылками'}];
   if(slug===fslug)files.push({type:'PDF',file:'Fury-Midnight-S2.pdf',text:'Подробный гайд для фури',info:'комплект, крафт и замены для аксессуаров'});
@@ -22,7 +36,8 @@ async function sheet(m,button){
   const images={};
   try{
     const imgKeys=[...new Set(['img/'+specialty.icon,...rows.flatMap(r=>[items[r.id].img,...(r.drop?[items[r.drop].img]:[])])])];
-    await Promise.all(imgKeys.map(async p=>{const im=new Image();im.src=asset(p);await im.decode();images[p]=im}));
+    const embedded=await printIcons();
+    await Promise.all(imgKeys.map(async p=>{const im=new Image();im.src=embedded[p]||asset(p);await im.decode();images[p]=im}));
     const w=1480,rh=118,head=206,gh=59,h=head+4*gh+rows.length*rh+127,canvas=document.createElement('canvas');
     canvas.width=w;canvas.height=h;
     const c=canvas.getContext('2d',{alpha:false});
