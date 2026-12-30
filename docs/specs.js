@@ -118,7 +118,7 @@ function farmHint(){
 }
 function specGuide(){
   const rows=sets[mode],craftRows=rows.filter(r=>places[r.src].type==='craft');
-  const tokens=tier.map(([i,src,t],n)=>'<div class="tokenrow">'+tag(items[i].url,pic(i),'','aria-label="'+esc(items[i].ru)+'"')+'<span>'+['Голова','Плечи','Грудь','Кисти рук','Ноги'][n]+item(t)+'</span><span>'+tag(places[src].url,esc(places[src].title))+' <small>· '+places[src].no+'</small></span></div>').join('');
+  const tokens=tokenRows();
   const crafting=craftRows.length?craftRows.map(r=>'<div class="order"><div>'+mini(r.id)+'</div><small>'+esc(places[r.src].title)+' · '+esc(r.order)+'</small>'+(r.drop?'<div class="mats">Добавьте '+mini(r.drop)+'</div>':'')+'</div>').join(''):'<p>В этом варианте все вещи можно добыть без крафта. Если какого-то слота не хватает, варианты для заказа есть в '+ref('me','гайде Method')+'.</p>';
   const main=rows.find(r=>r.key==='main'),off=rows.find(r=>r.key==='off');
   const intro=main.id===off?.id?'<p>Соберите две копии предмета «'+mini(main.id)+'», по одной для каждой руки. Отмечайте их отдельно.</p>':rows.some(r=>r.id===270173)&&[268209,268213].includes(main.id)?'<p>Сочетание «'+mini(main.id)+'» и «'+mini(270173)+'» позволяет «Гильотине» задевать вторую цель.</p>':'';

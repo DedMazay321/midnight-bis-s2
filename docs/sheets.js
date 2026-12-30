@@ -76,8 +76,9 @@ async function sheet(m,button){
         let x=158;
         if(r.drop){icon(items[r.drop].img,158,y+79,24);x+=35}
         line(r.drop?via[r.via]+' · '+items[r.drop].ru:r.note,x,y+100,23,r.drop?(r.via==='craft'?'#f0c77e':'#d7b4ee'):'#bec1ce',400,950-x);
-        line(p.title,990,y+52,28,colors[p.type],650,431);
-        line(src,990,y+87,23,'#c6c8d3',400,431);
+        line(p.title,990,y+(p.encounter?35:52),28,colors[p.type],650,431);
+        if(p.encounter)line(p.encounter,990,y+67,23,'#e3d7cb',500,431);
+        line(src,990,y+(p.encounter?98:87),23,'#c6c8d3',400,431);
         y+=rh
       }
     }

@@ -132,4 +132,23 @@ body[data-cls=priest] #heroArt{top:0;transform:translateY(-14%)}
 }
 @media(max-width:520px){.copyBlock{flex-direction:column}.copyBlock input{font-size:1rem}}
 @media print{.shareBuild{display:none!important}}
+.source .encounter{display:block;color:#e3d7cb;margin-bottom:1px}
+.farm small,.tokenrow .tokenBoss small{display:block;font-size:.81rem;line-height:1.35;color:#b9bbc9;margin-top:3px}
+.farm span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+.farm.raid span:nth-child(2){font-weight:550}
+.farm.raid small{font-weight:400}
+.tokenrow .tokenBoss a{color:var(--raid);font-weight:600}
+.placeTitle span,.groupHeader h2,.filterChip{overflow-wrap:anywhere;min-width:0}
+.filterChip{max-width:100%}
+.filterChip svg,.placeTitle svg{flex-shrink:0}
+@media(max-width:760px){
+  .source.raid{display:block}
+  .source.raid .m{display:block;padding-left:21px;margin-top:3px}
+  .source.raid .m:before{display:none}
+}
+@media(max-width:520px){
+  .tokenrow{grid-template-columns:24px minmax(0,1fr);gap:4px 10px;padding-block:12px}
+  .tokenrow .tokenBoss{grid-column:2}
+}
+@media print{.source .encounter{color:#282828}}
 

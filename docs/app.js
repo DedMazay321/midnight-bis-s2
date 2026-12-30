@@ -26,10 +26,19 @@ const slots={main:'main mainhand основная рука оружие',off:'of
 function searchIndex(){
   sets.forEach(rows=>rows.forEach(r=>{
     const p=places[r.src],b=items[r.drop],a=items[r.id];
-    r.index=norm([a.ru,a.en,r.id,b?.ru,b?.en,r.drop||'',r.slot,slots[r.key],r.note,r.order,b?.desc,a.desc,r.boss,p.title,p.sub,p.en,p.no,via[r.via],r.gid===1?'комплект сет tier '+hero.setName:'',r.via==='cat'?'катализатор catalyst':'',({dungeon:'м+ m+ подземелье ключи',raid:'рейд',craft:'крафт заказ мастер '+(r.src==='craft'?'кузнец':''),delve:'вылазка сундук delve'})[p.type]].join(' '));
+    r.index=norm([a.ru,a.en,r.id,b?.ru,b?.en,r.drop||'',r.slot,slots[r.key],r.note,r.order,b?.desc,a.desc,r.boss,p.title,p.encounter,p.aliases,p.sub,p.en,p.no,p.type==='raid'&&r.boss?'босс боссы бой '+p.no.split('/')[0]:'',via[r.via],r.gid===1?'комплект сет tier '+hero.setName:'',r.via==='cat'?'катализатор catalyst':'',({dungeon:'м+ m+ подземелье ключи',raid:'рейд',craft:'крафт заказ мастер '+(r.src==='craft'?'кузнец':''),delve:'вылазка сундук delve'})[p.type]].join(' '));
   }));
 }
 const sourceURL=r=>places[r.src].url||items[r.id].url;
+const encounterLabel=p=>p.encounter?'<span class="encounter">'+esc(p.encounter)+'</span>':'';
+function tokenRows(){
+  return tier.map(([i,src,t],n)=>{
+    const p=places[src],slot=['Голова','Плечи','Грудь','Кисти рук','Ноги'][n];
+    return '<div class="tokenrow">'+tag(items[i].url,pic(i),'','aria-label="'+esc(items[i].ru)+'"')+
+      '<span>'+slot+item(t)+'</span><span class="tokenBoss">'+tag(p.url,esc(p.title))+
+      '<small>'+esc(p.encounter||p.sub)+' · '+esc(p.no)+'</small></span></div>';
+  }).join('');
+}
 const orderLabel=r=>r.id===251513?'Встроенное украшение':'Заказ · '+r.order;
 function save(){
   try{localStorage.setItem(storage,JSON.stringify([...acquired]));}
@@ -38,17 +47,19 @@ function save(){
 function line(r){
   const a=items[r.id],p=places[r.src],done=acquired.has(r.uid),kind=p.type;
   const detail=r.drop?item(r.drop,pic(r.drop)+'<span>'+via[r.via]+' · '+esc(items[r.drop].ru)+'</span>','get '+r.via):'<span class="note">'+esc(r.note)+'</span>';
-  const lower=kind==='raid'?esc(p.sub)+' · '+p.no:kind==='dungeon'?'М+ · '+esc(r.boss):kind==='craft'?esc(orderLabel(r)):esc(p.sub);
+  const lower=kind==='raid'?encounterLabel(p)+esc(p.sub)+' · '+esc(p.no):kind==='dungeon'?'М+ · '+esc(r.boss):kind==='craft'?esc(orderLabel(r)):esc(p.sub);
+  const tooltip=kind==='raid'&&r.boss?p.title+' · '+(p.encounter?p.encounter+' · ':'')+p.en+' · Атлас подземелий':p.en;
   const picture=tag(a.url,pic(r.id),'picture','aria-label="'+esc(a.ru)+' на Wowhead" title="'+esc(a.en)+'"');
   return '<article class="line'+(done?' done':'')+'" data-key="'+r.uid+'">'+picture+
     '<div class="itemBlock"><span class="slot">'+esc(r.slot)+'</span>'+item(r.id,null,'title')+detail+'</div>'+
-    '<div class="source '+kind+'">'+tag(sourceURL(r),svg(typ[kind])+'<span>'+esc(p.title)+'</span>','placeTitle','title="'+esc(p.en)+'"')+
+    '<div class="source '+kind+'">'+tag(sourceURL(r),svg(typ[kind])+'<span>'+esc(p.title)+'</span>','placeTitle','title="'+esc(tooltip)+'"')+
     '<span class="m">'+lower+'</span></div><label class="check" title="Отметить полученный предмет"><input aria-label="'+esc(r.slot+' · '+a.ru)+'" type="checkbox" data-uid="'+r.uid+'" '+(done?'checked':'')+'>'+svg('mark')+'</label></article>';
 }
 function routes(){
   return bySource().map(code=>{
     const p=places[code],r=sets[mode].filter(x=>x.src===code),n=groupCount(r);
-    return '<button class="farm '+p.type+(r.length===n?' full':'')+'" data-zone="'+code+'" aria-pressed="'+(code===selected)+'" aria-label="'+esc(p.title)+' · собрано '+n+' из '+r.length+'" title="Показать добычу">'+svg(typ[p.type])+'<span>'+esc(p.title)+'</span><span>'+n+'/'+r.length+'</span></button>';
+    const extra=p.type==='raid'?'<small>'+esc(p.encounter||p.sub)+'</small>':'';
+    return '<button class="farm '+p.type+(r.length===n?' full':'')+'" data-zone="'+code+'" aria-pressed="'+(code===selected)+'" aria-label="'+esc([p.title,p.encounter,p.sub].filter(Boolean).join(' · '))+' · собрано '+n+' из '+r.length+'" title="Показать добычу">'+svg(typ[p.type])+'<span>'+esc(p.title)+extra+'</span><span>'+n+'/'+r.length+'</span></button>';
   }).join('');
 }
 function totals(){
@@ -81,9 +92,9 @@ function render(){
   totals();
   document.querySelectorAll('[data-set]').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===mode)));
   $('first').innerHTML=slug!==fslug?farmHint():[
-    '<p><strong>Спиральный алтарь</strong> — 5 целей, включая топор Мейз-роа и «Гильотинную атаку Зул\'джина». Вместе они дают удар по второй цели.</p><p>Затем идите к Ула\'тек за сердцем и к Кит\'иксу за вторым двуручником.</p>',
+    '<p><strong>Зул\'джан и Малакрасс</strong> на Спиральном алтаре дают 5 вещей, включая топор Мейз-роа и «Гильотинную атаку Зул\'джина». Вместе они дают удар по второй цели.</p><p>Затем идите к Ула\'тек за сердцем и к Кит\'иксу за вторым двуручником.</p>',
     '<p><strong>Алтарь Клыков</strong> — 4 вещи, включая глефу и аксессуар. Ещё 3 можно получить в Закоулке душегубов.</p><p>Босс указан по атласу. В М+ добыча выдаётся из сундука после прохождения.</p>',
-    '<p><strong>Без ключей</strong> берите жетон на плечи с Потерявшихся исследователей и кольцо с Вашника Тлетворного.</p><p>Топор и аксессуар со Спирального алтаря вместе усиливают «Гильотину».</p>'
+    '<p><strong>Мор\'захи и его группа</strong> дают жетон на плечи за бой «Потерявшиеся исследователи». Кольцо можно получить с Вашника Тлетворного.</p><p>Зул\'джан и Малакрасс на Спиральном алтаре дают топор и аксессуар, которые вместе усиливают «Гильотину».</p>'
   ][mode];
 }
 function resetFilter(){
@@ -154,7 +165,7 @@ $('reset').onclick=()=>{
 $('mobileFarm').onclick=()=>show('Где фармить',routes());
 function guide(){
   if(slug!==fslug){specGuide();return}
-  let tokens=tier.map(([i,src,t],n)=>'<div class="tokenrow">'+pic(i)+'<span>'+['Голова','Плечи','Грудь','Кисти рук','Ноги'][n]+item(t)+'</span><span>'+esc(places[src].title)+' <small>· '+places[src].no+'</small></span></div>').join('');
+  const tokens=tokenRows();
   show('Комплект и крафт','<div class="rich">'+
     '<h3>Владычество нефритового полководца</h3><p>Соберите любые 4 из 5 частей. Две усиливают «Яростный выпад» и продлевают «Безрассудство». Четыре усиливают «Кровожадность» и повышают шанс критического удара во время «Безрассудства».</p>'+
     '<h3>Как превратить обычную броню в сет</h3><p>Отнесите вещь из строки «В катализатор» в Луносвет, к точке <code>40.6, 64.6</code>. При превращении сохраняются вторичные характеристики и особые эффекты. В описании готовой вещи на Wowhead могут быть указаны базовые характеристики.</p>'+
@@ -164,7 +175,7 @@ function guide(){
     '<h3>Что заказать у кузнеца</h3><p>Если уже есть два хороших двуручника, закажите '+mini(237834)+' и '+mini(237828)+'. Для обеих вещей подойдут скорость и искусность. В каждый заказ добавьте реагент '+mini(240167)+'.</p>'+
     '<p>Если нужен двуручник, подойдёт '+mini(237846)+' с реагентом '+mini(273060)+'. Пока носите этот меч, оставьте подкладку только на наручах. Одновременно можно надеть две вещи с украшениями.</p>'+
     '<h3>Добыча в ключах</h3><p>В М+ босс указан для поиска по атласу. Добыча выдаётся в конце подземелья. С +10 в Великом хранилище и за бонусный бросок можно получить вещи «Легенда» 1/6. Обычный сундук за +10 даёт «Героя» 3/6.</p>'+
-    '<h3>Если нужные аксессуары не выпали</h3><p>В рейде присмотритесь к заменам. С Погребенных стражей выпадает '+mini(270165)+', с Потерявшихся исследователей — '+mini(270164)+', с Ула\'тек — '+mini(270168)+'.</p>'+
+    '<h3>Если нужные аксессуары не выпали</h3><p>В рейде присмотритесь к заменам.</p>'+[['sent',270165],['lost',270164],['ula',270168]].map(([k,i])=>'<p>'+tag(places[k].url,esc(places[k].title))+' — '+mini(i)+'</p>').join('')+
     '<h3>Как составлен список</h3><p>Общий BiS сверён по '+ref('wh')+' и '+ref('iv')+'. Для М+ использован набор Icy Veins с большим шлемом искушения из Закоулка душегубов. Рейдовые замены плеч и кольца взяты из '+ref('me')+'. У конкретного воина лучшая вещь зависит от уровня и других предметов. Проверьте замену в '+ref('sim')+'.</p>'+
     '<p>Отмечайте готовые вещи галочкой. Одинаковые предметы отмечаются во всех трёх сборках фури-воина. Части с разными исходниками учитываются отдельно, поскольку у них отличаются характеристики.</p></div>');
 }

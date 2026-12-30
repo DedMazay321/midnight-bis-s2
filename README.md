@@ -1,18 +1,20 @@
 # WoW Midnight · BiS для всех 40 специализаций
 
-[**Открыть сайт**](https://dedmazay321.github.io/midnight-bis-s2/) · [Выбрать класс и специализацию](https://dedmazay321.github.io/midnight-bis-s2/#specs)
+[**Открыть сайт и выбрать специализацию**](https://fury-midnight-bis-s2.frolickingcrest16.chatgpt.site/#specs) · [Воин «Неистовство»](https://fury-midnight-bis-s2.frolickingcrest16.chatgpt.site/?spec=fury-warrior#bis)
 
 Справочник по PvE-экипировке для 13 классов во втором сезоне Midnight, патч 12.1.7. На главной открывается воин «Неистовство».
 
 - Для каждого спека есть общий BiS, вариант для М+ и крафта и вариант для рейдов и крафта.
-- У предметов указаны боссы, подземелья, профессии, жетоны и основы для катализатора. Иконки и названия ведут на Wowhead.
+- У рейдовых предметов указаны имена боссов, название боя и рейд. Нажмите на имя, чтобы открыть бой в атласе Wowhead.
+- Поиск находит боссов на русском и английском, а также групповые бои. Например, «Малакрасс» и «Спиральный алтарь» покажут одну и ту же добычу.
+- У остальных предметов указаны подземелья, профессии, жетоны и основы для катализатора. Иконки и названия ведут на Wowhead.
 - Список можно группировать по месту добычи и фильтровать по ещё не полученным предметам.
 - Кнопка «Поделиться» копирует прямую ссылку на выбранный спек и вкладку. Отметки хранятся только в локальном хранилище браузера и не включаются в ссылку.
 - В разделе «Скачать» доступны PDF с тремя сборками и отдельные изображения PNG.
 
 ### Быстрые ссылки для фури-воина
 
-[Общий BiS](https://dedmazay321.github.io/midnight-bis-s2/?spec=fury-warrior#bis) · [М+ и крафт](https://dedmazay321.github.io/midnight-bis-s2/?spec=fury-warrior#mplus) · [Рейды и крафт](https://dedmazay321.github.io/midnight-bis-s2/?spec=fury-warrior#raid)
+[Общий BiS](https://fury-midnight-bis-s2.frolickingcrest16.chatgpt.site/?spec=fury-warrior#bis) · [М+ и крафт](https://fury-midnight-bis-s2.frolickingcrest16.chatgpt.site/?spec=fury-warrior#mplus) · [Рейды и крафт](https://fury-midnight-bis-s2.frolickingcrest16.chatgpt.site/?spec=fury-warrior#raid)
 
 ### Источники
 
