@@ -1,23 +1,35 @@
-# WoW Midnight · BiS для всех 40 специализаций
+# WoW Midnight · BiS для всех специализаций
 
-[**Открыть сайт и выбрать специализацию**](https://fury-midnight-bis-s2.frolickingcrest16.chatgpt.site/#specs) · [Воин «Неистовство»](https://fury-midnight-bis-s2.frolickingcrest16.chatgpt.site/?spec=fury-warrior#bis)
+**2-й сезон · 12.1.7 · PvE**　13 классов и 40 специализаций. Выберите спек, затем сборку. Имена боссов открывают атлас, предметы — карточки Wowhead.
 
-Справочник по PvE-экипировке для 13 классов во втором сезоне Midnight, патч 12.1.7. На главной открывается воин «Неистовство».
+**Фури-воин**　[Общий BiS](./guide/fury-warrior.md) · [М+ и крафт](./guide/fury-warrior-mplus.md) · [Рейды и крафт](./guide/fury-warrior-raid.md)
 
-- Для каждого спека есть общий BiS, вариант для М+ и крафта и вариант для рейдов и крафта.
-- У рейдовых предметов указаны имена боссов, название боя и рейд. Нажмите на имя, чтобы открыть бой в атласе Wowhead.
-- Поиск находит боссов на русском и английском, а также групповые бои. Например, «Малакрасс» и «Спиральный алтарь» покажут одну и ту же добычу.
-- У остальных предметов указаны подземелья, профессии, жетоны и основы для катализатора. Иконки и названия ведут на Wowhead.
-- Список можно группировать по месту добычи и фильтровать по ещё не полученным предметам.
-- Кнопка «Поделиться» копирует прямую ссылку на выбранный спек и вкладку. Отметки хранятся только в локальном хранилище браузера и не включаются в ссылку.
-- В разделе «Скачать» доступны PDF с тремя сборками и отдельные изображения PNG.
+| Класс | Специализация |
+|:---|:---|
+| <img src="./docs/img/class/warrior.jpg" width="29" height="29" alt=""><br>**Воин** | <img src="./docs/img/spec/arms-warrior.png" width="21" height="21" alt=""> **[Оружие](./guide/arms-warrior.md)** · Урон<br><img src="./docs/img/spec/fury-warrior.png" width="21" height="21" alt=""> **[Неистовство](./guide/fury-warrior.md)** · Урон<br><img src="./docs/img/spec/protection-warrior.png" width="21" height="21" alt=""> **[Защита](./guide/protection-warrior.md)** · Танк |
+| <img src="./docs/img/class/druid.jpg" width="29" height="29" alt=""><br>**Друид** | <img src="./docs/img/spec/balance-druid.png" width="21" height="21" alt=""> **[Баланс](./guide/balance-druid.md)** · Урон<br><img src="./docs/img/spec/feral-druid.png" width="21" height="21" alt=""> **[Сила зверя](./guide/feral-druid.md)** · Урон<br><img src="./docs/img/spec/guardian-druid.png" width="21" height="21" alt=""> **[Страж](./guide/guardian-druid.md)** · Танк<br><img src="./docs/img/spec/restoration-druid.png" width="21" height="21" alt=""> **[Исцеление](./guide/restoration-druid.md)** · Лечение |
+| <img src="./docs/img/class/priest.jpg" width="29" height="29" alt=""><br>**Жрец** | <img src="./docs/img/spec/discipline-priest.png" width="21" height="21" alt=""> **[Послушание](./guide/discipline-priest.md)** · Лечение<br><img src="./docs/img/spec/holy-priest.png" width="21" height="21" alt=""> **[Свет](./guide/holy-priest.md)** · Лечение<br><img src="./docs/img/spec/shadow-priest.png" width="21" height="21" alt=""> **[Тьма](./guide/shadow-priest.md)** · Урон |
+| <img src="./docs/img/class/mage.jpg" width="29" height="29" alt=""><br>**Маг** | <img src="./docs/img/spec/arcane-mage.png" width="21" height="21" alt=""> **[Тайная магия](./guide/arcane-mage.md)** · Урон<br><img src="./docs/img/spec/fire-mage.png" width="21" height="21" alt=""> **[Огонь](./guide/fire-mage.md)** · Урон<br><img src="./docs/img/spec/frost-mage.png" width="21" height="21" alt=""> **[Лед](./guide/frost-mage.md)** · Урон |
+| <img src="./docs/img/class/monk.jpg" width="29" height="29" alt=""><br>**Монах** | <img src="./docs/img/spec/brewmaster-monk.png" width="21" height="21" alt=""> **[Хмелевар](./guide/brewmaster-monk.md)** · Танк<br><img src="./docs/img/spec/mistweaver-monk.png" width="21" height="21" alt=""> **[Ткач туманов](./guide/mistweaver-monk.md)** · Лечение<br><img src="./docs/img/spec/windwalker-monk.png" width="21" height="21" alt=""> **[Танцующий с ветром](./guide/windwalker-monk.md)** · Урон |
+| <img src="./docs/img/class/hunter.jpg" width="29" height="29" alt=""><br>**Охотник** | <img src="./docs/img/spec/beast-mastery-hunter.png" width="21" height="21" alt=""> **[Повелитель зверей](./guide/beast-mastery-hunter.md)** · Урон<br><img src="./docs/img/spec/marksmanship-hunter.png" width="21" height="21" alt=""> **[Стрельба](./guide/marksmanship-hunter.md)** · Урон<br><img src="./docs/img/spec/survival-hunter.png" width="21" height="21" alt=""> **[Выживание](./guide/survival-hunter.md)** · Урон |
+| <img src="./docs/img/class/demon-hunter.jpg" width="29" height="29" alt=""><br>**Охотник на демонов** | <img src="./docs/img/spec/devourer-demon-hunter.png" width="21" height="21" alt=""> **[Пожиратель](./guide/devourer-demon-hunter.md)** · Урон<br><img src="./docs/img/spec/havoc-demon-hunter.png" width="21" height="21" alt=""> **[Истребление](./guide/havoc-demon-hunter.md)** · Урон<br><img src="./docs/img/spec/vengeance-demon-hunter.png" width="21" height="21" alt=""> **[Месть](./guide/vengeance-demon-hunter.md)** · Танк |
+| <img src="./docs/img/class/paladin.jpg" width="29" height="29" alt=""><br>**Паладин** | <img src="./docs/img/spec/holy-paladin.png" width="21" height="21" alt=""> **[Свет](./guide/holy-paladin.md)** · Лечение<br><img src="./docs/img/spec/protection-paladin.png" width="21" height="21" alt=""> **[Защита](./guide/protection-paladin.md)** · Танк<br><img src="./docs/img/spec/retribution-paladin.png" width="21" height="21" alt=""> **[Воздаяние](./guide/retribution-paladin.md)** · Урон |
+| <img src="./docs/img/class/evoker.jpg" width="29" height="29" alt=""><br>**Пробудитель** | <img src="./docs/img/spec/augmentation-evoker.png" width="21" height="21" alt=""> **[Насыщатель](./guide/augmentation-evoker.md)** · Урон<br><img src="./docs/img/spec/devastation-evoker.png" width="21" height="21" alt=""> **[Опустошитель](./guide/devastation-evoker.md)** · Урон<br><img src="./docs/img/spec/preservation-evoker.png" width="21" height="21" alt=""> **[Хранитель](./guide/preservation-evoker.md)** · Лечение |
+| <img src="./docs/img/class/rogue.jpg" width="29" height="29" alt=""><br>**Разбойник** | <img src="./docs/img/spec/assassination-rogue.png" width="21" height="21" alt=""> **[Ликвидация](./guide/assassination-rogue.md)** · Урон<br><img src="./docs/img/spec/outlaw-rogue.png" width="21" height="21" alt=""> **[Головорез](./guide/outlaw-rogue.md)** · Урон<br><img src="./docs/img/spec/subtlety-rogue.png" width="21" height="21" alt=""> **[Скрытность](./guide/subtlety-rogue.md)** · Урон |
+| <img src="./docs/img/class/death-knight.jpg" width="29" height="29" alt=""><br>**Рыцарь смерти** | <img src="./docs/img/spec/blood-death-knight.png" width="21" height="21" alt=""> **[Кровь](./guide/blood-death-knight.md)** · Танк<br><img src="./docs/img/spec/frost-death-knight.png" width="21" height="21" alt=""> **[Лед](./guide/frost-death-knight.md)** · Урон<br><img src="./docs/img/spec/unholy-death-knight.png" width="21" height="21" alt=""> **[Нечестивость](./guide/unholy-death-knight.md)** · Урон |
+| <img src="./docs/img/class/warlock.jpg" width="29" height="29" alt=""><br>**Чернокнижник** | <img src="./docs/img/spec/affliction-warlock.png" width="21" height="21" alt=""> **[Колдовство](./guide/affliction-warlock.md)** · Урон<br><img src="./docs/img/spec/demonology-warlock.png" width="21" height="21" alt=""> **[Демонология](./guide/demonology-warlock.md)** · Урон<br><img src="./docs/img/spec/destruction-warlock.png" width="21" height="21" alt=""> **[Разрушение](./guide/destruction-warlock.md)** · Урон |
+| <img src="./docs/img/class/shaman.jpg" width="29" height="29" alt=""><br>**Шаман** | <img src="./docs/img/spec/elemental-shaman.png" width="21" height="21" alt=""> **[Стихии](./guide/elemental-shaman.md)** · Урон<br><img src="./docs/img/spec/enhancement-shaman.png" width="21" height="21" alt=""> **[Совершенствование](./guide/enhancement-shaman.md)** · Урон<br><img src="./docs/img/spec/restoration-shaman.png" width="21" height="21" alt=""> **[Исцеление](./guide/restoration-shaman.md)** · Лечение |
 
-### Быстрые ссылки для фури-воина
+### Как пользоваться
 
-[Общий BiS](https://fury-midnight-bis-s2.frolickingcrest16.chatgpt.site/?spec=fury-warrior#bis) · [М+ и крафт](https://fury-midnight-bis-s2.frolickingcrest16.chatgpt.site/?spec=fury-warrior#mplus) · [Рейды и крафт](https://fury-midnight-bis-s2.frolickingcrest16.chatgpt.site/?spec=fury-warrior#raid)
+- **Общий BiS** объединяет добычу из рейдов, подземелий и заказы мастерам.
+- **М+ и крафт** показывает сборку без рейдов.
+- **Рейды и крафт** показывает сборку без ключей.
 
-### Источники
+Отправьте другу адрес открытой сборки. Он сможет сразу посмотреть тот же список.
 
-Списки составлены по материалам [Icy Veins](https://www.icy-veins.com/wow/class-guides), [Method](https://www.method.gg/guides) и [Wowhead](https://www.wowhead.com/ru/). Ссылки на гайды конкретного спека находятся внизу страницы. Приоритеты зависят от уровня предметов, талантов и боя.
+---
 
-Статические файлы сайта расположены в папке `docs`. Для просмотра не требуется аккаунт. Неофициальный фанатский проект. World of Warcraft, игровые изображения и иконки © Blizzard Entertainment.
+[Icy Veins](https://www.icy-veins.com/wow/class-guides) · [Method](https://www.method.gg/guides) · [Wowhead](https://www.wowhead.com/ru/)
+
+Иллюстрации © Blizzard Entertainment. Неофициальный PvE-справочник.

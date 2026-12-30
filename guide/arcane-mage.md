@@ -1,0 +1,73 @@
+[← Все классы и специализации](../README.md)
+
+# <img src="../docs/img/spec/arcane-mage.png" width="30" height="30" alt=""> Маг · Тайная магия
+
+WoW Midnight · 2-й сезон · 12.1.7 · Урон · 16 слотов
+
+**Общий BiS**　·　[М+ и крафт](./arcane-mage-mplus.md)　·　[Рейды и крафт](./arcane-mage-raid.md)
+
+Пометка «В катализатор» показывает, какую вещь нужно превратить в часть комплекта в Луносвете (40.6, 64.6).
+
+## Оружие и аксессуары
+
+| | Предмет и место добычи |
+|:--:|:---|
+| [<img src="../docs/img/271092.jpg" width="40" height="40" alt="">](https://www.wowhead.com/ru/item=271092) | Правая рука · **[Джан'тразет, клык души](https://www.wowhead.com/ru/item=271092)**<br>Босс · **[Ула'тек](https://www.wowhead.com/ru/dungeon-journal/the-venomous-abyss/ulatek)**<br>Отравленная бездна · 8/8<br>Кинжал · скорость на 12 сек. |
+| [<img src="../docs/img/245769.jpg" width="40" height="40" alt="">](https://www.wowhead.com/ru/item=245769) | Левая рука · **[Светильник Альн'ары](https://www.wowhead.com/ru/item=245769)**<br>**Начертание** · скорость и универсальность<br>Украшение · [Символ Новолуния "Охота"](https://www.wowhead.com/ru/item=245876) |
+| [<img src="../docs/img/250215.jpg" width="40" height="40" alt="">](https://www.wowhead.com/ru/item=250215) | Аксессуар 1 · **[Фляжка курьера](https://www.wowhead.com/ru/item=250215)**<br>М+ · **[Закоулок душегубов](https://www.wowhead.com/ru/guide/midnight/murder-row-dungeon-overview-location-rewards)**<br>Босс · Заэн Траурный Клинок<br>По нажатию · критический удар на 15 сек. · 90 сек. |
+| [<img src="../docs/img/281215.jpg" width="40" height="40" alt="">](https://www.wowhead.com/ru/item=281215) | Аксессуар 2 · **[Щупальце искореженного ужаса](https://www.wowhead.com/ru/item=281215)**<br>Босс · **[Кит'икс](https://www.wowhead.com/ru/dungeon-journal/the-unbinding-of-kithix/kithix)**<br>Освобождение Кит'икса · 1/1<br>Пассивно · критический удар за атаки |
+
+## Классовый комплект
+
+| | Предмет и место добычи |
+|:--:|:---|
+| [<img src="../docs/img/271562.jpg" width="40" height="40" alt="">](https://www.wowhead.com/ru/item=271562) | Плечи · **[Поток маны изначального стража силовых линий](https://www.wowhead.com/ru/item=271562)**<br>Боссы · **[Вексул и Итраз](https://www.wowhead.com/ru/dungeon-journal/the-venomous-abyss/the-twin-fangs)**<br>Два Клыка · Отравленная бездна · 6/8<br>В катализатор · [Украшения вечных витков](https://www.wowhead.com/ru/item=268241) |
+| [<img src="../docs/img/271567.jpg" width="40" height="40" alt="">](https://www.wowhead.com/ru/item=271567) | Грудь · **[Гербовая накидка изначального стража силовых линий](https://www.wowhead.com/ru/item=271567)**<br>М+ · **[Алтарь Клыков](https://www.wowhead.com/ru/guide/midnight/altar-of-fangs-dungeon-overview-location-rewards)**<br>Босс · Рав'и<br>В катализатор · [Первородная ритуальная мантия](https://www.wowhead.com/ru/item=273785) |
+| [<img src="../docs/img/271565.jpg" width="40" height="40" alt="">](https://www.wowhead.com/ru/item=271565) | Кисти рук · **[Ваятели маны изначального стража силовых линий](https://www.wowhead.com/ru/item=271565)**<br>Боссы · **[Зул'джан и Малакрасс](https://www.wowhead.com/ru/dungeon-journal/the-venomous-abyss/the-coiled-altar)**<br>Спиральный алтарь · Отравленная бездна · 7/8<br>В катализатор · [Захваты Вечной Тени](https://www.wowhead.com/ru/item=268243) |
+| [<img src="../docs/img/271563.jpg" width="40" height="40" alt="">](https://www.wowhead.com/ru/item=271563) | Ноги · **[Подшитые бриджи изначального стража силовых линий](https://www.wowhead.com/ru/item=271563)**<br>Босс · **[Кит'икс](https://www.wowhead.com/ru/dungeon-journal/the-unbinding-of-kithix/kithix)**<br>Освобождение Кит'икса · 1/1<br>В катализатор · [Поножи ткача Бездны](https://www.wowhead.com/ru/item=281235) |
+
+## Броня и плащ
+
+| | Предмет и место добычи |
+|:--:|:---|
+| [<img src="../docs/img/271874.jpg" width="40" height="40" alt="">](https://www.wowhead.com/ru/item=271874) | Голова · **[Ужасный клобук хранителя яда](https://www.wowhead.com/ru/item=271874)**<br>Босс · **[Ула'тек](https://www.wowhead.com/ru/dungeon-journal/the-venomous-abyss/ulatek)**<br>Отравленная бездна · 8/8<br>Временно усиливает искусность |
+| [<img src="../docs/img/268253.jpg" width="40" height="40" alt="">](https://www.wowhead.com/ru/item=268253) | Спина · **[Шелковая пелерина вуду](https://www.wowhead.com/ru/item=268253)**<br>Боссы · **[Зул'джан и Малакрасс](https://www.wowhead.com/ru/dungeon-journal/the-venomous-abyss/the-coiled-altar)**<br>Спиральный алтарь · Отравленная бездна · 7/8<br>Скорость и искусность |
+| [<img src="../docs/img/239648.jpg" width="40" height="40" alt="">](https://www.wowhead.com/ru/item=239648) | Запястья · **[Наручники мученика](https://www.wowhead.com/ru/item=239648)**<br>**Портняжное дело** · скорость и универсальность<br>Украшение · [Подкладка из тайной ткани](https://www.wowhead.com/ru/item=240167) |
+| [<img src="../docs/img/268257.jpg" width="40" height="40" alt="">](https://www.wowhead.com/ru/item=268257) | Пояс · **[Едкий обмотанный цепью кушак](https://www.wowhead.com/ru/item=268257)**<br>Босс · **[Ссзорак](https://www.wowhead.com/ru/dungeon-journal/the-venomous-abyss/sszorak)**<br>Отравленная бездна · 5/8<br>Скорость и искусность |
+| [<img src="../docs/img/268255.jpg" width="40" height="40" alt="">](https://www.wowhead.com/ru/item=268255) | Ступни · **[Потрескивающие духоступы](https://www.wowhead.com/ru/item=268255)**<br>Боссы · **[Зул'джан и Малакрасс](https://www.wowhead.com/ru/dungeon-journal/the-venomous-abyss/the-coiled-altar)**<br>Спиральный алтарь · Отравленная бездна · 7/8<br>Скорость и искусность |
+
+## Ожерелье и кольца
+
+| | Предмет и место добычи |
+|:--:|:---|
+| [<img src="../docs/img/268265.jpg" width="40" height="40" alt="">](https://www.wowhead.com/ru/item=268265) | Шея · **[Реликварий погибели акиров](https://www.wowhead.com/ru/item=268265)**<br>Босс · **[Ула'тек](https://www.wowhead.com/ru/dungeon-journal/the-venomous-abyss/ulatek)**<br>Отравленная бездна · 8/8<br>Усиливает одну характеристику, снижая другие |
+| [<img src="../docs/img/268266.jpg" width="40" height="40" alt="">](https://www.wowhead.com/ru/item=268266) | Кольцо 1 · **[Прелестное пенящееся кольцо](https://www.wowhead.com/ru/item=268266)**<br>Босс · **[Нимрисса Волногон](https://www.wowhead.com/ru/dungeon-journal/the-tidebound-grotto/nymrissa-wavecaller)**<br>Приливный грот · 1/1<br>Скорость и универсальность |
+| [<img src="../docs/img/251148.jpg" width="40" height="40" alt="">](https://www.wowhead.com/ru/item=251148) | Кольцо 2 · **[Украденный драгоценный перстень](https://www.wowhead.com/ru/item=251148)**<br>М+ · **[Берлога Налоракка](https://www.wowhead.com/ru/guide/midnight/den-of-nalorakk-dungeon-overview-location-rewards)**<br>Босс · Прозапасник<br>Критический удар и универсальность |
+
+## Одеяние изначального стража силовых линий
+
+**2 части.** «Чародейские стрелы» выпускают на одну стрелу больше и наносят на 5% больше урона.
+
+**4 части.** Залпы стрел усиливают следующую «Чародейскую вспышку», «Чародейский импульс» или «Призматическую стрелу» на 3% за залп, до 24%.
+
+### Жетоны в рейде «Отравленная бездна»
+
+| Часть комплекта | Босс и название боя |
+|:---|:---|
+| [Голова](https://www.wowhead.com/ru/item=270914) | [Вексул и Итраз](https://www.wowhead.com/ru/dungeon-journal/the-venomous-abyss/the-twin-fangs)<br>Два Клыка · 6/8 |
+| [Плечи](https://www.wowhead.com/ru/item=270922) | [Мор'захи, Геббо, Эпу и Нема](https://www.wowhead.com/ru/dungeon-journal/the-venomous-abyss/the-lost-explorers)<br>Потерявшиеся исследователи · 3/8 |
+| [Грудь](https://www.wowhead.com/ru/item=270926) | [Вашник Тлетворный](https://www.wowhead.com/ru/dungeon-journal/the-venomous-abyss/vashnik-the-malignant)<br>4/8 |
+| [Кисти рук](https://www.wowhead.com/ru/item=270910) | [Дыхание Ула'тек и Кровь Ула'тек](https://www.wowhead.com/ru/dungeon-journal/the-venomous-abyss/entombed-sentinels)<br>Погребенные стражи · 2/8 |
+| [Ноги](https://www.wowhead.com/ru/item=270918) | [Ссзорак](https://www.wowhead.com/ru/dungeon-journal/the-venomous-abyss/sszorak)<br>5/8 |
+
+С Ула'тек выпадает [Диковинка дремлющего змея](https://www.wowhead.com/ru/item=270909). Обменяйте её у Кираны рядом с катализатором в Луносвете на любую часть комплекта.
+
+**Общий BiS**　·　[М+ и крафт](./arcane-mage-mplus.md)　·　[Рейды и крафт](./arcane-mage-raid.md)
+
+[← Выбрать другой спек](../README.md)
+
+---
+
+[Icy Veins](https://www.icy-veins.com/wow/arcane-mage-pve-dps-gear-best-in-slot) · [Method](https://www.method.gg/guides/arcane-mage/gearing) · [Атлас рейда](https://www.wowhead.com/ru/dungeon-journal/the-venomous-abyss) · [Катализатор](https://www.wowhead.com/guide/midnight/matrix-catalyst-crafting-tier-set)
+
+Иллюстрации © Blizzard Entertainment. Неофициальный PvE-справочник.
