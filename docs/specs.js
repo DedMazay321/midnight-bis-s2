@@ -6,27 +6,21 @@ const classColors={'death-knight':'#ff768c','demon-hunter':'#ce86ff',druid:'#ff9
 const classOrder=Object.keys(library.classes).sort((a,b)=>library.classes[a].ru.localeCompare(library.classes[b].ru,'ru'));
 const getSpec=target=>Object.hasOwn(library.profiles,target)?target:fslug;
 function linkFor(target,m){
-  const u=new URL(location.href);
-  u.searchParams.set('spec',target);u.hash=keys[m];
-  // On disk, file origins can reject changing the search string.
-  if(u.protocol==='file:'){u.searchParams.delete('spec');u.hash=target+'/'+keys[m]}
-  return u.href
+  return planAddress(target,m,{screen:area,withMate:area==='duo',compact:smallMode&&area==='list'});
 }
 function rememberView(push){
-  try{history[push?'pushState':'replaceState'](null,'',linkFor(slug,mode))}catch{}
+  try{history[push?'pushState':'replaceState'](null,'',ownAddress())}catch{}
 }
 function routeFromAddress(){
-  const url=new URL(location.href),fr=url.hash.slice(1).split('/');
-  const next=getSpec(fr.length>1?fr[0]:url.searchParams.get('spec')),m=Math.max(0,keys.indexOf(fr.at(-1)));
-  if(next!==slug||(keys.includes(fr.at(-1))&&m!==mode))activate(next,m);
-  if(url.hash==='#specs'&&!$('modal').open)openSpecs()
+  loadPlan();
 }
-function activate(target,m){
+function activate(target,m,options=null){
   slug=getSpec(target);profile=library.profiles[slug];hero=library.classes[profile.cls];
   sp=hero.specs.find(v=>v.slug===slug);sets=library.sets[slug];tier=hero.tier;mode=m;
   valid=new Set(sets.flat().map(x=>x.uid));
-  storage=slug===fslug?'fury-midnight-s2-12.1.7.v1':'midnight-s2.12.1.7.'+slug+'.v1';
+  storage=getSlugKey(slug);
   hideUndo();acquired=read();resetFilter();searchIndex();
+  restorePlan(options);
   if($('modal').open)$('modal').close();
   const url='https://www.method.gg/guides/'+slug+'/';
   refs={...data.refs,iv:['Icy Veins',profile.iv],me:['Method',url+'gearing'],stat:['Характеристики',url+'stats-races-and-consumables'],
@@ -48,11 +42,12 @@ function activate(target,m){
   $('footnote').innerHTML='Ориентир для PvE во втором сезоне. '+(sp.role==='heal'?'Для лекаря учитывайте урон группы, потребность в мане и формат боя. Сравните '+ref('stat','характеристики')+' перед заказом.':sp.role==='tank'?'Для танка важны и урон, и выживаемость. При смене уровня экипировки сверяйте '+ref('stat','характеристики')+'.':'При разнице в уровне вещей проверьте свой комплект в '+ref('sim')+'.');
   render();
 }
-function openSpecs(){
+function openSpecs(person){
+  const changingMate=person==='mate';
   const markup='<div class="specTools"><label class="field">'+svg('search')+'<input type="search" enterkeyhint="search" autocomplete="off" placeholder="Класс или спек, например ШП" aria-label="Найти специализацию" id="findSpec"></label><div class="filters">'+
    ['all','dps','tank','heal'].map((r,i)=>'<button data-role="'+r+'" aria-pressed="'+(i===0)+'">'+(roleText[r]||'Все')+'</button>').join('')+
    '</div></div><div class="findCount" id="findCount" role="status"></div><div class="classGrid" id="classGrid"></div>';
-  show('Класс и специализация',markup,'specDialog');
+  show(changingMate?'Специализация друга':'Класс и специализация',markup,'specDialog');
   let role='all';
   const compact=s=>norm(s).replace(/[\s_«»·]/g,'');
   function filter(){
@@ -68,7 +63,7 @@ function openSpecs(){
       if(!available.length)return '';
       shown+=available.length;count++;
       return '<section class="choice" style="--cc:'+classColors[id]+'"><h3><img alt="" src="'+asset('img/'+c.icon)+'">'+esc(c.ru)+'</h3>'+available.map(s=>
-        '<a href="'+esc(linkFor(s.slug,mode))+'" data-spec="'+s.slug+'" '+(slug===s.slug?'aria-current="true"':'')+'><img alt="" src="'+asset('img/'+s.icon)+'"><span>'+esc(s.ru)+'</span><small>'+roleText[s.role]+'</small></a>'
+        '<a href="'+esc(changingMate?planAddress(slug,mode,{screen:'duo',withMate:true,partner:s.slug}):linkFor(s.slug,mode))+'" data-spec="'+s.slug+'" '+((changingMate?mate:slug)===s.slug?'aria-current="true"':'')+'><img alt="" src="'+asset('img/'+s.icon)+'"><span>'+esc(s.ru)+'</span><small>'+roleText[s.role]+'</small></a>'
       ).join('')+'</section>';
     }).join('');
     $('findCount').textContent='Классы '+count+' / 13     ·     Специализации '+shown+' / 40';
@@ -90,8 +85,11 @@ function openSpecs(){
     }
     if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&e.button===0){
       e.preventDefault();const next=a.dataset.spec;
+      if(changingMate){$('modal').close();pickMate(next);return}
       const push=next!==slug&&location.hash!=='#specs';
-      activate(next,mode);rememberView(push);
+      if(next===slug)$('modal').close();
+      else activate(next,mode);
+      rememberView(push);
       window.scrollTo({top:0,behavior:'instant'});
       $('openSpecs').focus({preventScroll:true});
     }

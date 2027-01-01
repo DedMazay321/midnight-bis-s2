@@ -41,25 +41,26 @@ function tokenRows(){
 }
 const orderLabel=r=>r.id===251513?'Встроенное украшение':'Заказ · '+r.order;
 function save(){
+  if(snapshot){rememberView(false);return}
   try{localStorage.setItem(storage,JSON.stringify([...acquired]));}
-  catch{$('saver').textContent='Браузер запретил сохранение. Отметки останутся до перезагрузки.';}
+  catch{storageUnavailable=true;}
 }
 function line(r){
   const a=items[r.id],p=places[r.src],done=acquired.has(r.uid),kind=p.type;
   const detail=r.drop?item(r.drop,pic(r.drop)+'<span>'+via[r.via]+' · '+esc(items[r.drop].ru)+'</span>','get '+r.via):'<span class="note">'+esc(r.note)+'</span>';
   const lower=kind==='raid'?encounterLabel(p)+esc(p.sub)+' · '+esc(p.no):kind==='dungeon'?'М+ · '+esc(r.boss):kind==='craft'?esc(orderLabel(r)):esc(p.sub);
   const tooltip=kind==='raid'&&r.boss?p.title+' · '+(p.encounter?p.encounter+' · ':'')+p.en+' · Атлас подземелий':p.en;
-  const picture=tag(a.url,pic(r.id),'picture','aria-label="'+esc(a.ru)+' на Wowhead" title="'+esc(a.en)+'"');
+  const picture=tag(a.url,pic(r.id),'picture','aria-label="'+esc(a.ru)+' на Wowhead" data-tip-slot="'+r.key+'"');
   return '<article class="line'+(done?' done':'')+'" data-key="'+r.uid+'">'+picture+
-    '<div class="itemBlock"><span class="slot">'+esc(r.slot)+'</span>'+item(r.id,null,'title')+detail+'</div>'+
-    '<div class="source '+kind+'">'+tag(sourceURL(r),svg(typ[kind])+'<span>'+esc(p.title)+'</span>','placeTitle','title="'+esc(tooltip)+'"')+
-    '<span class="m">'+lower+'</span></div><label class="check" title="Отметить полученный предмет"><input aria-label="'+esc(r.slot+' · '+a.ru)+'" type="checkbox" data-uid="'+r.uid+'" '+(done?'checked':'')+'>'+svg('mark')+'</label></article>';
+    '<div class="itemBlock"><span class="slot">'+esc(r.slot)+priorityFlag(r)+'</span>'+tag(a.url,esc(a.ru),'title','data-tip-slot="'+r.key+'"')+detail+'</div>'+
+    '<div class="source '+kind+'">'+tag(sourceURL(r),sourceIcon(r.src)+'<span>'+esc(p.title)+'</span>','placeTitle','title="'+esc(tooltip)+'"')+
+    '<span class="m">'+lower+'</span></div><button class="alternates" data-detail="'+r.key+'" aria-label="'+esc('Характеристики и замены · '+a.ru)+'" title="Характеристики и 3 замены">'+svg('swap')+'<span>Замены</span></button><label class="check" title="Отметить полученный предмет"><input aria-label="'+esc(r.slot+' · '+a.ru)+'" type="checkbox" data-uid="'+r.uid+'" '+(done?'checked':'')+'>'+svg('mark')+'</label></article>';
 }
 function routes(){
   return bySource().map(code=>{
     const p=places[code],r=sets[mode].filter(x=>x.src===code),n=groupCount(r);
     const extra=p.type==='raid'?'<small>'+esc(p.encounter||p.sub)+'</small>':'';
-    return '<button class="farm '+p.type+(r.length===n?' full':'')+'" data-zone="'+code+'" aria-pressed="'+(code===selected)+'" aria-label="'+esc([p.title,p.encounter,p.sub].filter(Boolean).join(' · '))+' · собрано '+n+' из '+r.length+'" title="Показать добычу">'+svg(typ[p.type])+'<span>'+esc(p.title)+extra+'</span><span>'+n+'/'+r.length+'</span></button>';
+    return '<button class="farm '+p.type+(r.length===n?' full':'')+'" data-zone="'+code+'" aria-pressed="'+(code===selected)+'" aria-label="'+esc([p.title,p.encounter,p.sub].filter(Boolean).join(' · '))+' · собрано '+n+' из '+r.length+'" title="Показать добычу">'+sourceIcon(code)+'<span>'+esc(p.title)+extra+'</span><span>'+n+'/'+r.length+'</span></button>';
   }).join('');
 }
 function totals(){
@@ -71,15 +72,20 @@ function totals(){
   $('reset').disabled=!n;$('farmList').innerHTML=routes();
 }
 function render(){
+  rankNeeds();
+  hideStatCard();
   const term=norm($('query').value).split(/\s+/).filter(Boolean);
   const byPlace=$('sort').value==='place',need=$('needed').checked;
   const match=sets[mode].filter(r=>(!selected||selected===r.src)&&(!need||!acquired.has(r.uid))&&term.every(t=>r.index.includes(t)));
-  const cats=byPlace?bySource().map(k=>[places[k].title,k]):groups.map((g,n)=>[g[0],n]);
+  const byPriority=$('sort').value==='priority';
+  const cats=byPriority?[['В первую очередь',0],['Затем',1],['Остальные слоты',2],['Уже собрано',3]]:byPlace?bySource().map(k=>[places[k].title,k]):groups.map((g,n)=>[g[0],n]);
+  const category=r=>byPriority?rankGroup(r):byPlace?r.src:r.gid;
+  if(byPriority)match.sort((a,b)=>targetOrder.indexOf(a)-targetOrder.indexOf(b));
   let body='';
   for(const [label,k] of cats){
-    const visible=match.filter(r=>byPlace?r.src===k:r.gid===k);
+    const visible=match.filter(r=>category(r)===k);
     if(!visible.length)continue;
-    const all=sets[mode].filter(r=>(byPlace?r.src===k:r.gid===k)&&(!selected||selected===r.src)&&term.every(t=>r.index.includes(t)));
+    const all=sets[mode].filter(r=>category(r)===k&&(!selected||selected===r.src)&&term.every(t=>r.index.includes(t)));
     body+='<section class="gear"><div class="groupHeader"><h2>'+esc(label)+'</h2><span>'+groupCount(all)+' / '+all.length+'</span></div>'+visible.map(line).join('')+'</section>';
   }
   $('notice').innerHTML=(selected?'<button class="filterChip" data-clear-zone>'+esc(places[selected].title)+svg('close')+'</button>':'')+((selected||term.length||need)?'<span>Показано '+match.length+' из '+sets[mode].length+'</span>':'');
@@ -96,18 +102,19 @@ function render(){
     '<p><strong>Алтарь Клыков</strong> — 4 вещи, включая глефу и аксессуар. Ещё 3 можно получить в Закоулке душегубов.</p><p>Босс указан по атласу. В М+ добыча выдаётся из сундука после прохождения.</p>',
     '<p><strong>Мор\'захи и его группа</strong> дают жетон на плечи за бой «Потерявшиеся исследователи». Кольцо можно получить с Вашника Тлетворного.</p><p>Зул\'джан и Малакрасс на Спиральном алтаре дают топор и аксессуар, которые вместе усиливают «Гильотину».</p>'
   ][mode];
+  drawPlanner();
 }
 function resetFilter(){
   selected='';$('query').value='';$('needed').checked=false;
 }
 function setMode(m){
-  if(mode===m){resetFilter();render();return}
-  mode=m;resetFilter();hideUndo();render();
+  if(mode===m){resetFilter();render();rememberView(false);return}
+  mode=m;contextMode=m===1?1:0;resetFilter();hideUndo();render();
   rememberView(false);
 }
 function choosePlace(z){
   const next=selected===z?'':z;
-  selected=next;$('query').value='';render();
+  selected=next;$('query').value='';area='list';render();rememberView(false);
   if($('modal').open)$('modal').close();
   if($('inventory').getBoundingClientRect().top<0) $('inventory').scrollIntoView({block:'start'});
 }
@@ -135,14 +142,15 @@ document.addEventListener('click',e=>{
   if(!b)return;
   if(b.hasAttribute('data-set'))setMode(Number(b.dataset.set));
   if(b.dataset.zone)choosePlace(b.dataset.zone);
-  if(b.hasAttribute('data-clear-zone')){selected='';render()}
-  if(b.id==='clear'){resetFilter();render()}
+  if(b.hasAttribute('data-clear-zone')){selected='';render();rememberView(false)}
+  if(b.id==='clear'){resetFilter();render();rememberView(false)}
   if(b.dataset.style)selectArt(b.dataset.style);
 });
-window.addEventListener('storage',e=>{if(e.key===storage){acquired=read();render()}});
+window.addEventListener('storage',e=>{if(e.key===storage&&!snapshot){acquired=read();render()}else if(e.key===weekKey()&&area==='week')drawPlanner()});
 window.addEventListener('hashchange',routeFromAddress);
 window.addEventListener('popstate',routeFromAddress);
 function show(title,html,cls=''){
+  hideStatCard();
   $('modalBody').onclick=null;
   $('modal').className=cls;$('modalTitle').textContent=title;$('modalBody').innerHTML=html;
   $('modal').showModal();$('modal').scrollTop=0;
@@ -154,7 +162,7 @@ $('modal').onclick=e=>{
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('modal').close();
 };
 $('reset').onclick=()=>{
-  show('Сбросить отметки?','<div class="rich"><p>Будут сняты отметки со всех вещей этого списка. Общие вещи также будут сняты в других сборках этого спека. Остальные спеки сохранят прогресс.</p></div><div class="guideactions"><button id="noReset" class="basic">Отмена</button><button id="yesReset" class="solid">Сбросить</button></div>');
+  show('Сбросить отметки?','<div class="rich"><p>'+(snapshot?'Сброс затронет только открытый снимок. Ваши личные отметки сохранятся.':'Будут сняты отметки со всех вещей этого списка. Общие вещи также будут сняты в других сборках этого спека. Остальные спеки сохранят прогресс.')+'</p></div><div class="guideactions"><button id="noReset" class="basic">Отмена</button><button id="yesReset" class="solid">Сбросить</button></div>');
   $('noReset').onclick=()=>$('modal').close();
   $('yesReset').onclick=()=>{
     const old=sets[mode].filter(r=>acquired.has(r.uid)).map(r=>r.uid);
@@ -191,4 +199,4 @@ $('appearance').onclick=()=>{
 };
 $('openSpecs').onclick=openSpecs;
 $('modal').addEventListener('close',()=>{if(!$('modal').open&&location.hash==='#specs')rememberView(false)});
-routeFromAddress();
+// The planner starts when all view modules have loaded.
