@@ -1,5 +1,5 @@
 'use strict';
-// State shared by the seven screens. The original per-spec gear keys stay intact.
+// Keep original per-spec keys alongside the optional local character profiles.
 const screens={list:'Экипировка',character:'Персонаж',duo:'Фарм вдвоём',week:'Неделя',gems:'Камни и чары',trinkets:'Аксессуары',talents:'Таланты'};
 const raidIds=Object.keys(library.atlas);
 const statNames={C:'Критический удар',M:'Искусность',H:'Скорость',V:'Универсальность'};
@@ -23,22 +23,29 @@ let snapshot=false,mate='',hisGear=new Set(),mateSnapshot=false,duoZone='',duoFi
 let trinketSource='all',trinketHero=0,weekNeeded=false,weekOnlyAlive=false;
 let targetOrder=[],toastId,previousSpec='',currentMoment=0;
 const memory=new Map();
-function readPref(k,fallback){
-  try{return localStorage.getItem('midnight.s2.'+k)??fallback}catch{return memory.get(k)??fallback}
+function readLocal(k,fallback){
+  if(memory.has(k))return memory.get(k);
+  try{return localStorage.getItem(k)??fallback}catch{return fallback}
 }
-function setPref(k,v){
-  memory.set(k,v);
-  try{localStorage.setItem('midnight.s2.'+k,v)}catch{notifySite('Браузер запретил сохранение. Данные останутся до перезагрузки.')}
+function storeLocal(k,value){
+  try{localStorage.setItem(k,value);memory.delete(k)}
+  catch{
+    memory.set(k,value);storageUnavailable=true;
+    notifySite('Браузер запретил сохранение. Данные останутся до перезагрузки.');
+  }
 }
+function readPref(k,fallback){return readLocal('midnight.s2.'+k,fallback)}
+function setPref(k,v){storeLocal('midnight.s2.'+k,v)}
 function notifySite(message){
   clearTimeout(toastId);
   const el=$('toast');
   el.textContent=message;el.hidden=false;toastId=setTimeout(()=>el.hidden=true,3200);
 }
-function getSlugKey(s){return s===fslug?'fury-midnight-s2-12.1.7.v1':'midnight-s2.12.1.7.'+s+'.v1'}
+function getSlugKey(s){const id=activePlayer(s)?.id;return id?playerKey(id,s):s===fslug?'fury-midnight-s2-12.1.7.v1':'midnight-s2.12.1.7.'+s+'.v1'}
 function changeItem(uid,checked){
   if(!valid.has(uid))return;
   hideUndo();
+  if(checked)celebrate(uid);
   if(checked)acquired.add(uid);else acquired.delete(uid);
   save();render();
 }
@@ -87,7 +94,8 @@ function restorePlan(options){
     $('sort').value=['slot','place','priority'].includes(route.get('sort'))?route.get('sort'):'slot';
   }
   contextMode=route.get('context')==='key'?1:route.get('context')==='raid'?0:Number(mode===1);
-  if(!snapshot&&readPref('lastSpec','')!==slug)setPref('lastSpec',slug);
+  if(options)readFieldRoute(route);
+  if(!snapshot&&area!=='home'&&readPref('lastSpec','')!==slug)setPref('lastSpec',slug);
   previousSpec=slug;
 }
 function loadPlan(){
@@ -95,7 +103,9 @@ function loadPlan(){
   if(['#inventory','#planView'].includes(url.hash)&&slug){$(area==='list'?'inventory':'planView').focus();rememberView(false);return}
   const [addr,opts='']=url.hash.slice(1).split('?');
   const fr=addr.split('/'),route=new URLSearchParams(opts);
-  const chosen=getSpec(fr.length>1?fr[0]:url.searchParams.get('spec'));
+  const home=addr==='home'||(!addr&&!url.searchParams.has('spec'));
+  const chosen=getSpec(home?readPref('lastSpec',fslug):fr.length>1?fr[0]:url.searchParams.get('spec'));
+  if(home){for(const k of [...route.keys()])route.delete(k);route.set('view','home')}
   const m=Math.max(0,keys.indexOf(fr.at(-1)));
   activate(chosen,m,route);
   if(url.hash==='#specs')openSpecs();
@@ -107,7 +117,7 @@ function setArea(next,tight=false){
   area=next;smallMode=next==='list'&&tight;
   if($('modal').open)$('modal').close();
   hideUndo();render();rememberView(before!==area);
-  if(fromTop||smallMode)window.scrollTo({top:0,behavior:'instant'});
+  if(before==='home'||area==='home'||fromTop||smallMode)window.scrollTo({top:0,behavior:'instant'});
   else document.querySelector('.workbar').scrollIntoView({block:'start'});
 }
 function drawPlanner(){
@@ -128,11 +138,12 @@ function drawPlanner(){
   $('saver').textContent=snapshot?'Вы редактируете снимок. Личные отметки сохранены отдельно.':storageUnavailable?'Браузер запретил сохранение. Отметки останутся до перезагрузки.':'Отметки сохраняются для каждого спека в этом браузере.';
   $('previewStrip').hidden=!snapshot;
   $('previewStrip').innerHTML=snapshot?previewMessage():'';
-  $('planView').innerHTML=listing?'':({character:loadoutView,duo:partyView,week:weekView,gems:gemView,trinkets:trinketView,talents:talentView})[area]();
+  $('planView').innerHTML=listing?'':({...fieldScreens,character:loadoutView,duo:partyView,week:weekView,gems:gemView,trinkets:trinketView,talents:talentView})[area]();
   if(listing)displayPriority();
   else $('planView').querySelector('.pageIntro h2')?.setAttribute('aria-level','1');
   $('planCredits').innerHTML='Таланты и улучшения по '+tag(talentURL(slug),'Method')+' и '+tag(ivURL(slug,'gems-enchants-consumables'),'Icy Veins')+'. Статистика сочетаний аксессуаров по '+tag('https://seemeta.com/en/wow/raid','SeeMeta')+'. Вкладки «М+ и крафт» и «Рейды и крафт» ограничивают источники основного списка. У замен всегда указано своё место добычи.';
-  if(area==='week')currentMoment=weekStart();
+  if(area==='week'||area==='vault')currentMoment=weekStart();
+  syncJourney();
 }
 function keepFocus(fn,select){
   const y=scrollY;
@@ -165,7 +176,8 @@ document.addEventListener('click',ev=>{
   if(b.id==='compact')setArea('list',!smallMode);
   if(d.detail&&rowFor(d.detail))openDetail(d.detail);
   if(d.paper&&rowFor(d.paper)){activeSlot=d.paper;setArea('character')}
-  if(d.goView)setArea(d.goView);
+  if(d.goView==='home')$('homeBtn').click();
+  else if(d.goView)setArea(d.goView);
   if(d.focusZone){
     selected=d.focusZone;$('query').value='';$('needed').checked=true;setArea('list');
   }

@@ -156,7 +156,7 @@ function selectTheme(){
   root.dataset.specialization=slug;
   const props={glow:t.glow,enamel:t.enamel,emblem:t.mark,engraving:t.border,realm:t.realm,shift:t.angle+'deg'};
   for(const [name,val] of Object.entries(props))root.style.setProperty('--'+name,val);
-  const choice=Number(readPref('armour.'+slug,t.armour));
+  const choice=Number(readPref('armour.'+playerScope(),t.armour));
   skinIndex=Number.isInteger(choice)&&hero.art[choice]?choice:t.armour;
   $('heroArt').src=asset('img/'+hero.art[skinIndex].file);
   $('formCaption').textContent=hero.ru+' · '+sp.ru;
@@ -165,7 +165,7 @@ function wearArmour(n){
   if(!hero.art[n])return;
   skinIndex=n;
   $('heroArt').src=asset('img/'+hero.art[n].file);
-  setPref('armour.'+slug,n);
+  setPref('armour.'+playerScope(),n);
 }
 // A second player retains their own colours even if both play the same class.
 function playerStyle(id){

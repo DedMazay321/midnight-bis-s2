@@ -15,7 +15,7 @@ const ref=(k,label)=>tag(refs[k][1],label||refs[k][0]);
 
 const keys=['bis','mplus','raid'];
 
-const read=()=>{try{return new Set(JSON.parse(localStorage.getItem(storage)||'[]').filter(x=>valid.has(x)))}catch{return new Set()}};
+const read=()=>{try{return new Set(JSON.parse(readLocal(storage,'[]')).filter(x=>valid.has(x)))}catch{return new Set()}};
 
 const groupCount=(rows)=>rows.filter(r=>acquired.has(r.uid)).length;
 const bySource=()=>[...new Set(sets[mode].map(r=>r.src))].sort((a,b)=>places[a].rank-places[b].rank);
@@ -42,8 +42,7 @@ function tokenRows(){
 const orderLabel=r=>r.id===251513?'Встроенное украшение':'Заказ · '+r.order;
 function save(){
   if(snapshot){rememberView(false);return}
-  try{localStorage.setItem(storage,JSON.stringify([...acquired]));}
-  catch{storageUnavailable=true;}
+  storeLocal(storage,JSON.stringify([...acquired]));
 }
 function line(r){
   const a=items[r.id],p=places[r.src],done=acquired.has(r.uid),kind=p.type;
@@ -127,6 +126,7 @@ $('undoBtn').onclick=()=>{if(undo){undo();hideUndo();save();render()}};
 $('inventoryRows').addEventListener('change',ev=>{
   const id=ev.target.dataset.uid;if(!id)return;
   const checked=ev.target.checked;
+  if(checked)celebrate(id);
   if(checked)acquired.add(id);else acquired.delete(id);
   hideUndo();save();
   if(checked&&$('needed').checked)offerUndo('Предмет получен',()=>acquired.delete(id));
@@ -146,7 +146,7 @@ document.addEventListener('click',e=>{
   if(b.id==='clear'){resetFilter();render();rememberView(false)}
   if(b.dataset.style){wearArmour(Number(b.dataset.style));selectArt(skinIndex)}
 });
-window.addEventListener('storage',e=>{if(e.key===storage&&!snapshot){acquired=read();render()}else if(e.key===weekKey()&&area==='week')drawPlanner()});
+window.addEventListener('storage',e=>{if(e.key===storage&&!snapshot){acquired=read();render()}else if(e.key?.startsWith('midnight.s2.week.')&&['week','vault'].includes(area))drawPlanner()});
 window.addEventListener('hashchange',routeFromAddress);
 window.addEventListener('popstate',routeFromAddress);
 function show(title,html,cls=''){

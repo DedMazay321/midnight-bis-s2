@@ -17,6 +17,7 @@ function planAddress(target,m,opts={}){
   const base=location.protocol==='file:'&&opts.public?'https://dedmazay321.github.io/midnight-bis-s2/':location.href;
   const u=new URL(base);u.search='';u.hash='';
   const q=new URLSearchParams(),screen=opts.screen||'list';
+  if(screen==='home'){u.hash='home';return u.href}
   if(u.protocol!=='file:')u.searchParams.set('spec',target);
   if(screen!=='list')q.set('view',screen);
   if(opts.compact&&screen==='list')q.set('compact','1');
@@ -40,6 +41,7 @@ function planAddress(target,m,opts={}){
     if(trinketSystem==='guide')q.set('basis','guide');
     if(trinketHero)q.set('tree','1');
   }
+  writeFieldRoute(q,screen);
   if(opts.progress)q.set('p',packProgress(target,m,acquired));
   u.hash=(u.protocol==='file:'?target+'/':'')+keys[m]+(q.toString()?'?'+q.toString():'');
   return u.href;

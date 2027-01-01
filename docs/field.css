@@ -1,0 +1,275 @@
+/* The atlas, crafting desk, vault and comparisons use the same material palette. */
+.fieldColumns,.atlasTop,.lookupLayout,.statGraphs,.vaultGrid,.dropGrid,.locationGrid{display:grid;gap:17px}
+.fieldColumns{grid-template-columns:1.04fr 1fr}
+.fieldColumns>div,.atlasTop>section,.lookupLayout>section,.vaultGrid>article,.formSelect{min-width:0}
+#planView .fieldColumns h3,#planView .lookupLayout h3{overflow-wrap:anywhere}
+#planView .ratingGuide p,#planView .releaseLog p,#planView .workshop .craftFirst{color:var(--soft);line-height:1.6;margin:11px 0;font-size:.95rem}
+.ratingGuide p a,.craftFirst a,.mapCard small a,.gearSearch .between span{color:var(--hot)}
+.ratingGuide .rowActions{margin-top:17px}
+.atlasTools,.coordinates,.itemSourceRow,.lookupSummary,.chooseSlot,.compareActions,.orderHead,.manualEntry,.offerControls,.orderControls,.addRecipe,.runChips,.vaultTop,.offerEntry,.raidSummary .between~div{display:flex;align-items:center;gap:12px}
+.atlasTools{justify-content:space-between;margin-bottom:17px}
+.atlasTools .field{flex:1;max-width:555px}
+.atlasGroup{margin-bottom:26px}
+#planView .atlasGroup>h3{margin:20px 0 14px;text-shadow:0 2px 6px #000}
+.locationGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.atlasGroup:nth-child(2) .locationGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.locTile,.bossPanorama,.fightBanner{position:relative;display:flex;isolation:isolate;overflow:hidden;align-items:flex-end;justify-content:space-between;gap:12px}
+.locTile{min-height:180px;padding:20px;border-radius:var(--radius);border:1px solid var(--edge);background:var(--quiet);box-shadow:var(--bevel)}
+.locTile>img,.bossPanorama>img,.fightBanner>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .32s ease}
+.locTile:before,.bossPanorama:before,.fightBanner:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#080911f7 0,#080913ac 32%,#0b0b1514 82%),linear-gradient(120deg,var(--aura),transparent 42%)}
+.locTile:hover,.bossPanorama:hover{border-color:var(--glow)}
+.locTile:hover img,.bossPanorama:hover>img{transform:scale(1.05)}
+.locTile>svg{color:var(--hot);width:22px;height:22px;margin-bottom:5px}
+.locCaption>span,.fightBanner h3{font:650 1.3rem/1.17 var(--heading);letter-spacing:-.01em;color:white;text-shadow:0 1px 5px #090711}
+#planView .locCaption small{font-size:.84rem;margin-top:5px;color:#edebf1}
+.atlasTop{grid-template-columns:minmax(0,1.56fr) minmax(0,1fr);align-items:start}
+.floorTabs{flex-wrap:wrap;margin-bottom:13px}
+.floorTabs button{flex:1;min-width:64px;justify-content:center;padding:7px 9px;font-size:.865rem;min-height:35px}
+.mapImage{position:relative;overflow:hidden;border:1px solid var(--accentRim);background:#121018;border-radius:var(--radius)}
+.mapImage>img{display:block;width:100%;height:auto}
+.mapPoint,#expandMap,.bossNumber{display:grid;place-items:center;box-shadow:0 0 0 2px #100c14b8,0 3px 9px #08080bd6;border-radius:50%;border:2px solid #ffe4a8;color:#ffe4a8;background:#272032;font-weight:750}
+.mapPoint{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px}
+.mapPoint:hover,.mapPoint[aria-pressed=true]{border-color:#fff1b7;color:#241218;background:var(--shine);box-shadow:0 0 0 2px #100c14d6,0 0 0 6px #f8d78e4d,0 0 17px #e8ab57;z-index:1}
+#expandMap{position:absolute;right:9px;bottom:9px;width:39px;height:39px;min-width:0}
+#expandMap:hover{background:#46324a}
+#modal.atlasDialog{width:min(1120px,96vw)}
+.atlasDialog .between{margin-top:14px;gap:8px}
+.atlasDialog .between button{white-space:nowrap;flex-shrink:0}
+.bigMap{margin:auto;max-width:min(100%,108vh)}
+.coordinates{flex-wrap:wrap;margin:15px 0 10px;gap:8px}
+.coordinate{display:flex;align-items:center;flex-wrap:wrap;gap:7px;background:var(--polished);border:1px solid var(--edge);border-radius:8px;color:var(--soft);font-size:.88rem;padding:8px 11px}
+.coordinate b,.coordinate svg{color:var(--hot)}
+.coordinate:hover{border-color:var(--glow)}
+#planView .fightList h3{margin-bottom:9px}
+.chooseFight{display:flex;align-items:center;text-align:left;width:100%;border:1px solid transparent;border-bottom-color:var(--rim);padding:10px;gap:12px}
+.chooseFight .bossFace,#planView .raidSummary .bossFace{width:44px;height:44px;object-fit:cover;border-radius:50%;border:1px solid var(--accentRim)}
+.chooseFight b{font-size:.97rem;font-weight:600}
+.chooseFight:hover,.chooseFight[aria-pressed=true],.foundItem[aria-pressed=true],.foundItem:hover,.offerEntry.recommended{
+  background:var(--lit);color:var(--crystal);border-color:var(--accentRim);border-radius:var(--radius)
+}
+.bossNumber{width:34px;height:34px;flex-shrink:0;background:var(--quiet);border:1px solid var(--edge);color:var(--hot);box-shadow:none}
+.chooseFight[aria-pressed=true] .bossNumber{background:var(--shine);color:var(--quiet)}
+.bossPanorama{min-height:86px;width:100%;padding:11px 17px}
+.bossPanorama:before{background:linear-gradient(75deg,var(--panel),#0708113d 78%),linear-gradient(0deg,var(--quiet),transparent 84%)}
+.bossPanorama>span{display:flex;align-items:center;gap:6px;color:var(--hot);font-size:.87rem;font-weight:650}
+.bossCard:has(.bossPanorama){overflow:hidden;padding-top:0}
+.fightBanner{min-height:160px;margin:-21px -21px 18px;padding:24px}
+.fightBanner>div{display:flex;align-items:center;gap:16px}
+#planView .fightBanner h3{font-size:clamp(1.3rem,2.4vw,2rem);font-family:var(--heading);line-height:1.2}
+#planView .fightBanner small{color:#fff3dc;margin-bottom:4px}
+.fightBanner .bossFace{width:70px;height:70px;object-fit:cover;border-radius:50%;border:2px solid var(--hot)}
+.fightBanner svg{width:40px;height:40px;color:var(--hot)}
+#planView .lootCard{overflow:hidden;padding:21px}
+.lootCard .between{gap:10px}
+.dropGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.dropItem,.foundItem,.specUse{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
+.dropItem{border:1px solid var(--rim);border-radius:var(--radius);padding:12px;background:var(--recess);font-size:.93rem}
+.dropItem.myDrop{background:var(--lit);border-color:var(--accentRim)}
+.dropItem .linkButton{font-size:.82rem;min-height:26px;margin-left:auto}
+.dropItem small{margin-top:3px}
+.dropItem small svg{vertical-align:-2px;height:14px;width:14px;color:#ffd694;fill:#ffd694;margin-right:5px}
+.dropItem>img,.foundItem>img,.orderHead>img,.offerEntry>img,.itemSourceRow>img{width:43px;height:43px;object-fit:cover;border-radius:7px}
+.lookupLayout{grid-template-columns:minmax(0,.84fr) minmax(0,1.38fr);align-items:start}
+.gearSearch .field{width:100%;margin-bottom:12px}
+#gearResults{max-height:min(67vh,812px);overflow-y:auto;scrollbar-color:var(--accentRim) var(--quiet);padding-right:7px}
+#gearResults .between{margin-bottom:6px}
+.foundItem{width:100%;text-align:left;color:var(--text);padding:11px 9px;font-size:.93rem;border:1px solid transparent;border-bottom-color:var(--rim)}
+.foundItem b{color:var(--hot)}
+.foundItem>img{width:36px;height:36px}
+#planView .foundItem small{font-size:.775rem;margin-top:4px}
+#moreGear{margin-top:10px;width:100%}
+.itemUsage .lootLead{margin-bottom:12px}
+.lookupSummary{justify-content:space-between;flex-wrap:wrap;margin:19px 0 12px}
+.itemSourceRow{justify-content:space-between;flex-wrap:wrap}
+.itemSourceRow .sourceLabel{margin:2px 0;display:flex;align-items:center;gap:7px;font-size:.9rem}
+.specUse{padding:13px 0;border-bottom:1px solid var(--rim)}
+.specUse:last-child{border-bottom:0}
+.specUse b{color:var(--pc);font-size:.955rem;font-weight:580}
+.specUse img{border-radius:6px;width:35px;height:35px;border:1px solid var(--pc)}
+.sourceModes{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.sourceModes a{border:1px solid var(--edge);padding:5px 8px;font-size:.8rem;border-radius:6px;color:var(--soft)}
+.sourceModes .exact{color:var(--pc);background:color-mix(in srgb,var(--pe) 20%,var(--quiet));border-color:color-mix(in srgb,var(--pc) 38%,var(--quiet))}
+.statGraphs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.statGraphs>.ratingGuide:nth-child(3){grid-column:1/-1}
+#planView .statGraphs .pane{margin-bottom:0}
+#planView .statGraph h3{margin-bottom:20px}
+.statRank{display:grid;grid-template-columns:26px 170px minmax(40px,1fr);gap:10px;align-items:center;margin:15px 0;font-size:.94rem}
+.statRank>strong{text-align:center;border:1px solid var(--accentRim);border-radius:5px;color:var(--hot);background:var(--wash);line-height:24px}
+.ratingTrack{background:var(--quiet);border:1px solid var(--edge);border-radius:6px;height:12px;overflow:hidden}
+.ratingTrack i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--enamel),var(--glow));box-shadow:0 0 14px var(--aura)}
+.statGraph+.statGraph{margin-top:17px;padding-top:17px;border-top:1px solid var(--edge)}
+.comparison .itemSourceRow{justify-content:flex-start;background:var(--cap);padding:14px 0;border-block:1px solid var(--rim);margin:17px 0}
+.comparison .itemSourceRow>div{flex:1;min-width:0}
+.comparison .itemSourceRow>div>a{font-weight:600;color:var(--crystal)}
+.chooseSlot{align-items:flex-end}
+.chooseSlot>.formSelect{flex:1}
+.chooseSlot:first-child>.formSelect:last-child{flex:1.64}
+.compareHead,.compareField{display:grid;grid-template-columns:minmax(115px,1.34fr) 1fr 1fr minmax(73px,.75fr);gap:8px;align-items:center;font-size:.935rem}
+.compareHead{font-size:.855rem;color:var(--hot);padding:18px 0 10px}
+.compareField{border-top:1px solid var(--rim);padding:6px 0}
+#planView .compareField input[type=number],#planView .matRow input[type=number],#planView .orderControls input[type=number]{text-align:center;min-height:35px;padding:6px;font-size:.93rem;appearance:textfield}
+#planView input[type=number]::-webkit-inner-spin-button,#planView input[type=number]::-webkit-outer-spin-button{appearance:none;margin:0}
+#planView input[type=number]:invalid{border-color:#ff726c}
+.compareField b,.compareHead b:not(:first-child){text-align:center;font-variant-numeric:tabular-nums}
+.compareField .plus,.matRow .enough{color:var(--green)}
+.compareField .minus{color:#ff9794}
+.compareField .neutral{color:var(--muted)}
+.compareActions{margin:14px 0;justify-content:space-between;flex-wrap:wrap}
+.compareActions .linkButton{font-size:.835rem}
+.orderCard{padding:16px 0;border-top:1px solid var(--rim)}
+#planView .orderCard p{font-size:.925rem;color:var(--soft);margin-top:9px}
+.orderHead>div{flex:1}
+.orderHead>div>a{font-weight:600}
+#planView .orderHead small{margin-bottom:4px}
+.orderControls,.addRecipe,.manualEntry,.offerControls{align-items:flex-end;flex-wrap:wrap;margin:14px 0}
+.orderControls .formSelect,.addRecipe .formSelect,.manualEntry .formSelect,.offerControls .formSelect:first-child,.manualEntry>select{flex:1 1 160px}
+.orderControls label:not(.formSelect){font-size:.86rem}
+.orderControls label.missing{padding-bottom:10px}
+#planView .orderControls input[type=number]{width:49px;min-height:42px}
+.addRecipe{border-top:1px solid var(--edge);padding-top:17px}
+.completeOrder .orderHead>div>a{color:var(--green)}
+.recipeInfo{color:var(--soft);font-size:.91rem}
+.recipeInfo summary{color:var(--hot)}
+.recipeInfo>div{gap:16px;padding:7px 0;border-bottom:1px solid var(--rim)}
+.recipeInfo a.linkButton{margin-top:9px}
+.matRow{display:grid;grid-template-columns:minmax(0,1fr) 62px 68px 54px;text-align:center;align-items:center;gap:8px;border-block-start:1px solid var(--rim);padding:9px 0;font-size:.916rem;font-variant-numeric:tabular-nums}
+.matRow>:first-child{text-align:left}
+.matRow>b{color:var(--crystal)}
+.matLabels{color:var(--soft);font-size:.83rem;border:0}
+.supplyPane>.between{gap:10px;flex-wrap:wrap}
+.vaultTop{padding:3px 0 17px;gap:25px}
+.vaultTop .meter{flex:1}
+.vaultGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#planView .vaultRow{padding:17px;background:var(--polished)}
+.vaultRow .between>span{font-size:.96rem;font-weight:650;color:var(--hot)}
+.vaultSlots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:17px 0}
+.vaultSlot{text-align:center;display:flex;align-items:center;flex-direction:column;border:1px solid var(--rim);background:var(--recess);box-shadow:var(--bevel);border-radius:var(--radius);padding:15px 4px;gap:5px;min-width:0}
+.vaultSlot>span{display:grid;place-items:center;border:1px solid var(--rim);transform:rotate(45deg);background:var(--quiet);margin:8px 0 12px;width:40px;height:40px;border-radius:7px}
+.vaultSlot svg{width:23px;height:23px;transform:rotate(-45deg);color:var(--muted)}
+.vaultSlot b{font-size:.93rem}
+.vaultSlot.unlocked{border-color:var(--accentRim);background:radial-gradient(ellipse at 50% 12%,var(--aura),transparent 67%),var(--recess)}
+.vaultSlot.unlocked>span{border-color:#dfac60;background:var(--lit);box-shadow:0 0 18px var(--aura)}
+.vaultSlot.unlocked svg,.vaultSlot.unlocked b{color:#ffe1a3}
+#planView .vaultSlot small{font-size:.835rem}
+.raidSummary .between{gap:10px;flex-wrap:wrap}
+.raidSummary .between~div{border-top:1px solid var(--rim);padding-block:8px;font-size:.93rem}
+.raidSummary .between~div span{flex:1}
+.raidSummary .between~div small{flex:0 1 23%}
+.runChips{gap:7px;flex-wrap:wrap;margin:12px 0}
+.runChips button{display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--edge);border-radius:8px;background:var(--lit);color:var(--crystal);font-size:.866rem}
+.runChips svg{width:15px;height:15px}
+.offerControls .formSelect:last-child{flex:0 1 86px}
+#offerItem{flex:1 1 150px}
+.offerEntry{padding:12px 9px;border:1px solid transparent;border-bottom-color:var(--rim)}
+.offerEntry>div{flex:1}
+.offerEntry>div>a{font-size:.94rem;color:var(--crystal)}
+.offerEntry .linkButton{margin-top:4px;font-size:.85rem}
+.offerResults{margin-bottom:15px}
+@media(max-width:1100px){
+  .locationGrid,.atlasGroup:nth-child(2) .locationGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fieldColumns,.atlasTop,.lookupLayout,.statGraphs,.vaultGrid{gap:12px}
+  .vaultSlots{gap:6px}
+  #planView .vaultRow{padding:13px}
+  .atlasTop{grid-template-columns:1.3fr 1fr}
+  .mapPoint{width:30px;height:30px;font-size:.88rem}
+  .matRow{grid-template-columns:minmax(0,1fr) 50px 57px 39px}
+  .compareHead,.compareField{grid-template-columns:minmax(110px,1.4fr) 1fr 1fr 63px}
+  .specUse .sourceModes{grid-column:2/-1;justify-content:flex-start}
+  .specUse>div:nth-child(2){grid-column:2/-1}
+  .specUse{grid-template-columns:auto minmax(0,1fr)}
+}
+@media(max-width:925px){
+  .vaultGrid,.atlasTop,.fieldColumns,.statGraphs{grid-template-columns:1fr}
+  .fieldColumns{gap:0}
+  .atlasTop{gap:0}
+  .fightList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  .fightList>h3{grid-column:1/-1}
+  .vaultGrid{gap:0}
+  #planView .vaultRow{padding:16px}
+  .vaultSlot{flex-direction:row;flex-wrap:wrap;justify-content:center;padding:9px}
+  .vaultSlot>span{width:28px;height:28px;margin:5px}
+  .vaultSlot svg{width:18px}
+  .locationGrid,.atlasGroup:nth-child(2) .locationGrid,.dropGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dropItem{grid-template-columns:auto 1fr}
+  .dropItem>div:last-child{grid-column:2/-1;display:flex;gap:12px;justify-content:space-between}
+  .dropItem>div:last-child button{margin-left:0}
+  .vaultTop{gap:14px}
+  .fieldColumns .ratingGuide{margin-bottom:13px!important}
+}
+@media(max-width:820px){
+  .lookupLayout{grid-template-columns:1fr;gap:0}
+  #gearResults{max-height:300px}
+  .atlasTools .field{max-width:none}
+  .atlasTools .pills button{padding-inline:10px}
+  .atlasTools .field input{font-size:.89rem}
+  .specUse{grid-template-columns:auto 1fr auto}
+  .specUse .sourceModes,.specUse>div:nth-child(2){grid-column:auto}
+}
+@media(max-width:620px){
+  .fieldColumns,.lookupLayout{gap:0}
+  #planView :is(.fieldColumns,.lookupLayout,.statGraphs,.atlasTop) .pane,#planView :is(.lootCard,.vaultRow){padding:14px}
+  .vaultTop{flex-wrap:wrap}
+  .vaultTop .meter{min-width:30%}
+  .vaultSlot{flex-direction:column;gap:6px;padding:12px 3px}
+  #planView .vaultSlot small{font-size:.8rem}
+  .vaultSlot b{font-size:.85rem}
+  .atlasTools{flex-wrap:wrap}
+  .atlasTools .field{flex-basis:100%}
+  .atlasTools .pills,.atlasTools .pills button{flex:1;justify-content:center}
+  .atlasTools .pills button{padding:7px}
+  .locationGrid,.atlasGroup:nth-child(2) .locationGrid{gap:9px}
+  .locTile{min-height:145px;padding:12px;align-items:flex-end}
+  .locCaption>span{font-size:1.08rem;line-height:1.15;display:block}
+  #planView .locCaption small{font-size:.72rem}
+  .locTile>svg{position:absolute;right:10px;top:10px;height:21px;width:21px;filter:drop-shadow(0 1px 4px black)}
+  .fightList,.dropGrid{grid-template-columns:1fr}
+  .fightBanner{margin:-14px -14px 15px;min-height:131px;padding:16px}
+  .fightBanner .bossFace{width:52px;height:52px}
+  .chooseFight{padding:7px}
+  .mapPoint{width:26px;height:26px;font-size:.8rem}
+  .coordinate{font-size:.8rem}
+  .dropItem{padding:10px;gap:6px 10px}
+  .sourceModes{justify-content:flex-start}
+  .specUse{grid-template-columns:auto minmax(0,1fr);gap:6px 11px}
+  .specUse .sourceModes{grid-column:2/-1}
+  .statRank{grid-template-columns:22px minmax(112px,140px) minmax(45px,1fr);font-size:.82rem;gap:7px}
+  .compareHead,.compareField{grid-template-columns:minmax(77px,1.47fr) 1fr 1fr minmax(49px,.84fr);gap:4px;font-size:.77rem}
+  .compareHead b{font-size:.74rem}
+  #planView .compareField input[type=number],#planView .matRow input[type=number]{font-size:.85rem;padding:5px 2px;min-height:38px}
+  .chooseSlot,.orderControls,.addRecipe,.manualEntry,.offerControls{gap:8px}
+  .chooseSlot .formSelect select,#planView .chooseSlot input#cmpName,.manualEntry .formSelect select,#offerItem{font-size:.864rem;padding-inline:6px}
+  .chooseSlot>.formSelect{flex:1 1 45%}
+  .orderControls label.missing{padding-bottom:3px}
+  .matRow{grid-template-columns:minmax(0,1fr) 43px 49px 35px;gap:5px;font-size:.825rem}
+  .matLabels{font-size:.76rem}
+  .orderHead>img,.offerEntry>img{width:37px;height:37px}
+  .orderHead>div>a{font-size:.92rem}
+  .addRecipe button,.manualEntry button{font-size:.84rem;padding:7px 10px}
+  .offerEntry{gap:9px}
+  .lootCard .between{flex-wrap:wrap}
+  #planView .offerEntry>div>a{font-size:.865rem}
+  .raidSummary .between~div{font-size:.875rem}
+  .fieldColumns .formSelect span{font-size:.8rem}
+}
+@media(max-width:380px){
+  .locTile{padding:9px}
+  .locCaption>span{font-size:.976rem}
+  .statRank{grid-template-columns:22px 124px minmax(34px,1fr)}
+  .compareHead,.compareField{grid-template-columns:minmax(60px,1.42fr) 1fr 1fr minmax(42px,.9fr)}
+  .compareHead b{font-size:.69rem}
+  .matRow{grid-template-columns:minmax(0,1fr) 37px 39px 31px}
+  .vaultSlot b{font-size:.76rem}
+  #planView .vaultSlot small{font-size:.73rem}
+  .floorTabs button{padding-inline:6px}
+}
+@media(max-width:620px){
+  .chooseSlot:first-child{display:grid;grid-template-columns:1fr}
+  .chooseSlot:first-child .formSelect{width:100%}
+  .chooseSlot:first-child select{width:100%}
+  .floorTabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(65px,1fr))}
+  .floorTabs button{min-width:0;padding:7px 4px}
+}
+.replacement.matchAlt{border:1px solid var(--glow);border-radius:8px;padding:12px;background:var(--lit);box-shadow:0 0 15px var(--aura)}
+.wardrobeTabs,.orderHead .claim,.menuGrid button{touch-action:manipulation}
+#managePlayers{min-height:40px}
+#planView .vaultRow .meter{margin-bottom:5px}

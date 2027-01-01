@@ -6,7 +6,7 @@ const classColors={'death-knight':'#ff768c','demon-hunter':'#ce86ff',druid:'#ff9
 const classOrder=Object.keys(library.classes).sort((a,b)=>library.classes[a].ru.localeCompare(library.classes[b].ru,'ru'));
 const getSpec=target=>Object.hasOwn(library.profiles,target)?target:fslug;
 function linkFor(target,m){
-  return planAddress(target,m,{screen:area,withMate:area==='duo',compact:smallMode&&area==='list'});
+  return planAddress(target,m,{screen:area==='home'?'list':area,withMate:area==='duo',compact:smallMode&&area==='list'});
 }
 function rememberView(push){
   try{history[push?'pushState':'replaceState'](null,'',ownAddress())}catch{}
@@ -86,6 +86,7 @@ function openSpecs(person){
     if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&e.button===0){
       e.preventDefault();const next=a.dataset.spec;
       if(changingMate){$('modal').close();pickMate(next);return}
+      if(area==='home'){jumpToSpec(next);return}
       const push=next!==slug&&location.hash!=='#specs';
       if(next===slug)$('modal').close();
       else activate(next,mode);

@@ -108,7 +108,7 @@ function itemSummary(r){
     ${text&&r.via!=='token'&&!r.drop?'<p class="shortNote">'+esc(text)+'</p>':''}
     ${r.via==='cat'?'<p class="shortNote">После превращения сохранятся характеристики основы.</p>':''}
     ${statBox(statId(r),r.order)}
-    <div class="detailsAction">${rowCheck(r,worn(r)?'Собрано':'Отметить вещь')}${tag(a.url,'Wowhead ↗','linkButton')}</div>`;
+    <div class="detailsAction">${rowCheck(r,worn(r)?'Собрано':'Отметить вещь')}${tag(a.url,'Wowhead ↗','linkButton')}</div>${itemQuickActions(r)}`;
 }
 function altLine(r,i){
   const a=items[i],g=seasonData.gear[i],p=places[g.src];
@@ -122,6 +122,7 @@ function altLine(r,i){
       ${tag(a.url,esc(a.ru),'altTitle','data-tip-id="'+i+'"')}
       <span class="altSource">${esc(hint)} · ${tag(p.url||a.url,esc(p.title))}${g.boss?' · '+esc(g.boss):''}</span>
       <span class="altTags">${esc(st||effect||'Особый эффект')}${altMode>=0?' <em>'+groupText[altMode]+'</em>':''}</span>
+      <div class="altCompare"><button class="linkButton" data-compare="${r.key}" data-alt="${i}">Сравнить</button>${lookupButton(i)}${mapLink({id:i})}</div>
       <details class="statFold"><summary>Характеристики</summary>${statBox(i)}${effect&&!effect.toLowerCase().startsWith(st.split(' · ')[0].toLowerCase())?'<p>'+esc(effect)+'</p>':''}</details>
     </div>
   </div>`;
@@ -162,12 +163,15 @@ function loadoutView(){
   return pageIntro('Персонаж',hero.ru+' · '+sp.ru+' · '+groupText[mode],'<button class="basic" data-go-view="list">'+svg('bag')+'К списку</button>')+
   `<div class="outfitColumns">
    <div><section class="pane figure"><div class="figTop"><div><small>Классовый комплект</small><h3>${esc(hero.setName)}</h3></div><b>${progressText()}</b></div>
+    ${wardrobeTabs()}
     <div class="dressStage">
       <div class="paperDoll" style="--fullRatio:${art.width||1600}/${art.height||710}"><img alt="${esc(hero.setName+' · '+art.label)}" src="${asset('img/'+art.file)}"></div>
+      ${wardrobeStage()}
       <div class="slotCol leftSlots">${left.map(slot).join('')}</div>
       <div class="slotCol rightSlots">${right.map(slot).join('')}</div>
       <div class="slotHands">${slot('main')+slot('off')}</div>
     </div>
+    ${wardrobeControls()}
     <div class="styleChoices">${hero.art.map((v,j)=>'<button data-variant="'+j+'"'+activeMark(j===skinIndex)+'>'+esc(v.label)+'</button>').join('')}</div>
     <div class="figFooter"><span>${svg('mark')} Собрано</span><span><b>1–3</b> Приоритет</span><span>Цвет доспехов</span></div>
    </section>

@@ -13,16 +13,16 @@ function weekStart(now=Date.now(),region=regionKey()){
   const anchor=Date.UTC(1970,0,4+day,hour);
   return anchor+Math.floor((now-anchor)/sevenDays)*sevenDays;
 }
-const weekKey=()=>('midnight.s2.week.'+slug+'.'+regionKey()+'.'+difficulty());
-function killedNow(){
+const weekKey=(d=difficulty())=>('midnight.s2.week.'+playerScope(true)+'.'+regionKey()+'.'+d);
+function killedNow(d=difficulty()){
   try{
-    const v=JSON.parse(readPref(weekKey().slice('midnight.s2.'.length),'{}'));
+    const v=JSON.parse(readPref(weekKey(d).slice('midnight.s2.'.length),'{}'));
     if(v.start===weekStart()&&Array.isArray(v.ids))return new Set(v.ids.filter(k=>raidIds.includes(k)));
   }catch{}
   return new Set();
 }
 function updateWeek(k,value){
-  if(!raidIds.includes(k))return;
+  if(!raidIds.includes(k)||snapshot)return;
   const start=weekStart(),ids=killedNow();
   if(value)ids.add(k);else ids.delete(k);
   setPref(weekKey().slice('midnight.s2.'.length),JSON.stringify({start,ids:[...ids]}));
@@ -48,7 +48,7 @@ function weekView(){
   const rows=raidIds.filter(k=>(!weekOnlyAlive||!record.has(k))&&(!weekNeeded||sets[target].some(r=>r.src===k&&!worn(r))));
   const titles={};
   rows.forEach(k=>(titles[places[k].sub]??=[]).push(k));
-  return pageIntro('Рейдовая неделя',hero.ru+' · '+sp.ru+' · Отметки убийств хранятся отдельно для каждой сложности.')+
+  return pageIntro('Рейдовая неделя',hero.ru+' · '+sp.ru+' · Отметки убийств хранятся отдельно для каждой сложности.','<button class="basic" data-go-view="vault">'+svg('vault')+'Великое хранилище</button>')+
   `<section class="pane weekSettings"><div class="weeklyCount"><span class="over">ПОБЕЖДЕНО</span><strong>${record.size}<small> / ${raidIds.length}</small></strong><div class="meter"><div style="width:${100*record.size/raidIds.length}%"></div></div></div>
     <div class="period"><b>${svg('week')} Следующий сброс</b><time datetime="${new Date(reset).toISOString()}">${esc(local)}</time><small>${resetRules[region].caption} · регион игры</small></div>
     ${asSelect('regionPicker','Регион',Object.fromEntries(Object.entries(resetRules).map(([k,v])=>[k,v.label])),region)}
@@ -59,8 +59,8 @@ function weekView(){
   ${mode===1?'<p class="noteBox">Для недельного списка показаны цели из «Рейды и крафт». В наборе М+ рейдовая добыча не требуется.</p>':''}
   ${Object.entries(titles).map(([title,ids])=>`<section class="weeklyGroup"><h3>${esc(title)}</h3><div class="weekCards">${ids.map(k=>{
     const drops=sets[target].filter(r=>r.src===k),done=record.has(k);
-    return `<article class="bossCard${done?' killed':''}"><div class="bossPanel">${zoneTitle(k,true)}
-    <label class="killToggle"><input type="checkbox" data-kill="${k}" aria-label="Побеждён · ${esc(places[k].title)}" ${done?'checked':''}><span>${svg('mark')}</span><b>${done?'Побеждён':'Отметить'}</b></label></div>
+    return `<article class="bossCard${done?' killed':''}">${weeklyArt(k)}<div class="bossPanel">${zoneTitle(k,true)}
+    <label class="killToggle"><input type="checkbox" data-kill="${k}" ${snapshot?'disabled':''} aria-label="Побеждён · ${esc(places[k].title)}" ${done?'checked':''}><span>${svg('mark')}</span><b>${done?'Побеждён':snapshot?'Просмотр':'Отметить'}</b></label></div>
     <div class="bossLoot">${drops.length?drops.map(r=>`<button class="bossDrop${worn(r)?' got':''}" ${target===mode?'data-detail':'data-raid-item'}="${r.key}" title="${esc(nameFor(r))}">${rowPic(r)}${esc(r.slot)}${worn(r)?svg('mark'):''}</button>`).join(''):'<small>Нет целей в выбранной сборке</small>'}</div></article>`;
   }).join('')}</div></section>`).join('')||'<section class="empty"><h2>Подходящих боёв не осталось</h2><button id="weekClear">Снять фильтры</button></section>'}
   <p class="subtext">Список обновится автоматически. Вещи останутся отмеченными. Отметка подтверждает победу, право на добычу проверяйте в игре. ${tag('https://worldofwarcraft.blizzard.com/en-us/news/24294369/','Сезон 2 ↗')} · ${tag('https://epiccarry.com/blogs/wow-reset-times/','Расписание сбросов ↗')}</p>`;
@@ -181,7 +181,7 @@ function partyButtons(b){
   }
 }
 function refreshLockouts(){
-  if(area==='week'&&currentMoment!==weekStart()){
+  if((area==='week'||area==='vault')&&currentMoment!==weekStart()){
     drawPlanner();notifySite('Началась новая рейдовая неделя.');
   }
 }
