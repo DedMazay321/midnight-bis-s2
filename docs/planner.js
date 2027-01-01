@@ -47,7 +47,7 @@ function rowCheck(r,label='Получено',mateRow=false,small=false){
   return '<label class="claim'+(small?' tiny':'')+(checked?' claimed':'')+'"><input type="checkbox" '+(mateRow?'data-theirs':'data-mine')+'="'+r.uid+'" aria-label="'+esc((mateRow?'У друга · ':'У меня · ')+r.slot+' · '+items[r.id].ru)+'" '+(checked?'checked':'')+'><span>'+svg('mark')+'</span>'+(small?'':esc(label))+'</label>';
 }
 function pageIntro(title,summary,tools=''){
-  return '<div class="pageIntro"><div><h2>'+esc(title)+'</h2><p>'+esc(summary)+'</p></div><div class="pageActions">'+tools+'<button class="shareBuild basic shareSmall" aria-label="Поделиться" aria-haspopup="dialog">'+svg('share')+'</button></div></div>';
+  return '<div class="pageIntro"><div class="pageHeading"><i class="crest" aria-hidden="true"></i><div><h2>'+esc(title)+'</h2><p>'+esc(summary)+'</p></div></div><div class="pageActions">'+tools+'<button class="shareBuild basic shareSmall" aria-label="Поделиться" aria-haspopup="dialog">'+svg('share')+'</button></div></div>';
 }
 function restorePlan(options){
   const changed=previousSpec!==slug;
@@ -65,7 +65,7 @@ function restorePlan(options){
     else notifySite('Ссылка с отметками повреждена. Показаны ваши данные.');
   }
   if(changed||options){
-    activeSlot=route.get('slot')||'main';skinIndex=0;
+    activeSlot=route.get('slot')||'main';
     trinketSource=['raid','dungeon'].includes(route.get('from'))?route.get('from'):'all';
     trinketHero=route.get('tree')==='1'?1:0;
     trinketSystem=route.get('basis')==='guide'?'guide':'combat';

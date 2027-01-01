@@ -185,7 +185,7 @@ function paperButtons(b){
     if(matchMedia('(max-width:820px)').matches)openDetail(activeSlot);
   }
   if(d.variant!==undefined&&hero.art[+d.variant]){
-    skinIndex=+d.variant;
+    wearArmour(+d.variant);
     keepFocus(drawPlanner,'[data-variant="'+skinIndex+'"]');
   }
   if(b.id==='rankHelp'){

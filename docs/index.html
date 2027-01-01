@@ -19,17 +19,20 @@
   <link rel="stylesheet" href="classes.css?v=4">
   <script defer src="catalog.js?v=4"></script>
   <link rel="stylesheet" href="planner.css?v=5">
+  <link rel="stylesheet" href="themes.css?v=6">
   <script defer src="season-data.js?v=5"></script>
-  <script defer src="specs.js?v=5"></script>
-  <script defer src="app.js?v=5"></script>
-  <script defer src="planner.js?v=5"></script>
-  <script defer src="loadout.js?v=5"></script>
-  <script defer src="party.js?v=5"></script>
+  <script defer src="specs.js?v=6"></script>
+  <script defer src="app.js?v=6"></script>
+  <script defer src="themes.js?v=6"></script>
+  <script defer src="planner.js?v=6"></script>
+  <script defer src="loadout.js?v=6"></script>
+  <script defer src="party.js?v=6"></script>
   <script defer src="advice.js?v=5"></script>
   <script defer src="sheets.js?v=4"></script>
   <script defer src="share.js?v=5"></script>
 </head>
 <body>
+<div class="landscape" aria-hidden="true"></div>
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></symbol>
  <symbol id="i-axes" viewBox="0 0 32 32"><g fill="currentColor" stroke="none"><path d="M25 2.5 29 6.5 26.7 8.8 22.8 4.9ZM21.3 5.8l5 5L8.7 28.5 4 29.8l1.5-4.9 6.9-6.9 3.6 3.4 8-8-4.8-5.3ZM19.1 3.5a11 11 0 0 0-5.9 3.1l6.5 6.7a9.2 9.2 0 0 1 4.4-4.6Zm6.5 5.8a9.1 9.1 0 0 0-4.3 4.8l4.6 4.8a13 13 0 0 0 3-6.7Z"/><path d="m3 6.7 4.2-4.2 1.7 1.8-4.2 4.2ZM6 10l4.4-4.4 18 18.2 1.2 5.8-5.8-1.6ZM11.5 3.1 18 5.6l-5.7 5.8-4.6-4.6ZM3.2 11.6l3.9-3.9 4.6 4.7-5.6 5.7a14.6 14.6 0 0 1-2.9-6.5Z"/></g></symbol>
@@ -60,7 +63,7 @@
 <a class="jump" href="#inventory">К списку вещей</a>
 <div class="topband">
   <div class="frame bar">
-    <div class="brand"><svg aria-hidden="true" class="sigil"><use href="#i-axes"/></svg><strong>WoW <span>Midnight</span></strong><span class="divider"></span><span class="season">2-й сезон</span></div>
+    <div class="brand"><i class="sigil crest" aria-hidden="true"></i><strong>WoW <span>Midnight</span></strong><span class="divider"></span><span class="season">2-й сезон</span></div>
     <div class="barlinks">
       <button id="openSpecs" class="basic" aria-haspopup="dialog" title="Выбрать класс и специализацию"><img id="currentIcon" alt="" width="24" height="24"><span>Выбрать спек</span><svg aria-hidden="true"><use href="#i-down"/></svg></button>
       <button class="bare" id="openGuide" aria-label="Гайд" title="Гайд по специализации"><svg aria-hidden="true"><use href="#i-scroll"/></svg><span>Гайд</span></button>
@@ -137,10 +140,11 @@
 <div id="hoverCard" role="tooltip" hidden></div>
 <div id="toast" role="status" hidden></div>
 <footer class="frame">
+  <div class="footSign"><i class="crest" aria-hidden="true"></i><strong id="formCaption"></strong></div>
   <div><strong>Источники</strong><span id="credits"></span></div>
   <p id="footnote">Ориентир для PvE в сезоне 2. При разнице в уровне вещей проверьте свой комплект в <a href="https://www.raidbots.com/simbot/topgear" target="_blank" rel="noopener noreferrer">Raidbots</a>.</p>
   <p id="planCredits"></p>
-  <p>Иконки и доспехи © Blizzard Entertainment. Изображения из <a href="https://www.wowhead.com/ru/" target="_blank" rel="noopener noreferrer">Wowhead</a> и <a href="https://www.method.gg/guides" target="_blank" rel="noopener noreferrer">Method</a>. Портреты боссов взяты из рейдовых гайдов Method.</p>
+  <p>Иконки и доспехи © Blizzard Entertainment. Изображения из <a href="https://www.wowhead.com/ru/" target="_blank" rel="noopener noreferrer">Wowhead</a> и <a href="https://www.method.gg/guides" target="_blank" rel="noopener noreferrer">Method</a>. Портреты боссов взяты из рейдовых гайдов Method. Пейзажи классов созданы для сайта в ImageGen.</p>
 </footer>
 <dialog id="modal" aria-labelledby="modalTitle">
   <div class="modalhead"><h2 id="modalTitle"></h2><button class="close" id="close" aria-label="Закрыть"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>

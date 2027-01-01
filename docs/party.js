@@ -66,8 +66,8 @@ function weekView(){
   <p class="subtext">Список обновится автоматически. Вещи останутся отмеченными. Отметка подтверждает победу, право на добычу проверяйте в игре. ${tag('https://worldofwarcraft.blizzard.com/en-us/news/24294369/','Сезон 2 ↗')} · ${tag('https://epiccarry.com/blogs/wow-reset-times/','Расписание сбросов ↗')}</p>`;
 }
 function playerPick(s,partner=false){
-  const {c,x,color}=specMeta(s),completed=library.sets[s][mode].filter(r=>(partner?hisGear:acquired).has(r.uid)).length;
-  return `<button type="button" class="playerPick" id="${partner?'selectMate':'selectSelf'}" aria-haspopup="dialog" style="--pc:${color}">
+  const {c,x}=specMeta(s),completed=library.sets[s][mode].filter(r=>(partner?hisGear:acquired).has(r.uid)).length;
+  return `<button type="button" class="playerPick" id="${partner?'selectMate':'selectSelf'}" aria-haspopup="dialog" style="${playerStyle(s)}">
     <img alt="" src="${asset('img/'+x.icon)}"><span>
     <small>${partner?'Друг':'Вы'} · ${esc(c.ru)}</small>
     <b>${esc(x.ru)}</b><small>${completed} / ${library.sets[s][mode].length} вещей</small>
@@ -145,7 +145,7 @@ function partyView(){
    <p class="duoNote">${svg('party')}<span>«Обоим» — одна и та же вещь, основа или жетон. ${mateSnapshot?'Показан снимок прогресса друга.':'Отмечайте вещи друга в его столбце.'} Сохранить отметки друга можно через «Поделиться».</span></p>
   ${shown.map(g=>`<section class="partyZone">
     <div class="pairTitle">${zoneTitle(g.k)}<div class="pairCount"><b>Цели · ${g.left.length} + ${g.right.length}</b><small>${g.same.size?'Совпадений · '+g.same.size:'Без совпадений'}</small></div></div>
-    <div class="partyBody">${[g.left,g.right].map((rows,i)=>`<div class="partyCol" style="--pc:${labels[i].color}">
+    <div class="partyBody">${[g.left,g.right].map((rows,i)=>`<div class="partyCol" style="${playerStyle(i?mate:slug)}">
       <div class="partyCaption"><img src="${asset('img/'+labels[i].x.icon)}" alt="">${i?'Друг':'Вы'} · ${esc(labels[i].x.ru)}</div>
       ${rows.map(r=>partyItem(r,!!i,g.same)).join('')||'<p class="subtext">Здесь для вас нет целей</p>'}
     </div>`).join('')}</div>

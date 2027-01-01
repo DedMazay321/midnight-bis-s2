@@ -144,7 +144,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.zone)choosePlace(b.dataset.zone);
   if(b.hasAttribute('data-clear-zone')){selected='';render();rememberView(false)}
   if(b.id==='clear'){resetFilter();render();rememberView(false)}
-  if(b.dataset.style)selectArt(b.dataset.style);
+  if(b.dataset.style){wearArmour(Number(b.dataset.style));selectArt(skinIndex)}
 });
 window.addEventListener('storage',e=>{if(e.key===storage&&!snapshot){acquired=read();render()}else if(e.key===weekKey()&&area==='week')drawPlanner()});
 window.addEventListener('hashchange',routeFromAddress);
@@ -194,8 +194,8 @@ function selectArt(n){
   document.querySelectorAll('[data-style]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.style===String(n))));
 }
 $('appearance').onclick=()=>{
-  show(hero.setName,'<img id="armour" alt="Доспехи"><div class="picker">'+hero.art.map((v,n)=>'<button data-style="'+n+'">'+esc(v.label)+'</button>').join('')+'</div><p>'+esc(hero.ru)+' · 2-й сезон. '+ref('looks','Источник изображений')+'.</p>','gallery');
-  selectArt(0);
+  show(hero.setName,'<img id="armour" alt="Доспехи"><div class="picker">'+hero.art.map((v,n)=>'<button data-style="'+n+'">'+esc(v.label)+'</button>').join('')+'</div><p>'+esc(hero.ru)+' · 2-й сезон. Выбранный облик сохранится для этого спека. '+ref('looks','Источник изображений')+'.</p>','gallery');
+  selectArt(skinIndex);
 };
 $('openSpecs').onclick=openSpecs;
 $('modal').addEventListener('close',()=>{if(!$('modal').open&&location.hash==='#specs')rememberView(false)});

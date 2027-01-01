@@ -37,7 +37,7 @@ function activate(target,m,options=null){
   $('pageTitle').innerHTML=slug===fslug?'BiS для фури-воина':'<span class="leadBis">BiS · </span>'+esc(sp.ru);
   $('pageTitle').classList.toggle('longName',sp.ru.length>13);
   $('pageTitle').classList.toggle('longWord',sp.ru.split(' ').some(n=>n.length>=14));
-  $('heroArt').src=asset('img/'+hero.art[0].file);
+  selectTheme();
   $('credits').innerHTML=[...(slug===fslug?['wh']:[]),'iv','me','stat','va','ki','grotto','mp','cat','looks'].map(k=>ref(k)).join('');
   $('footnote').innerHTML='Ориентир для PvE во втором сезоне. '+(sp.role==='heal'?'Для лекаря учитывайте урон группы, потребность в мане и формат боя. Сравните '+ref('stat','характеристики')+' перед заказом.':sp.role==='tank'?'Для танка важны и урон, и выживаемость. При смене уровня экипировки сверяйте '+ref('stat','характеристики')+'.':'При разнице в уровне вещей проверьте свой комплект в '+ref('sim')+'.');
   render();
@@ -62,8 +62,8 @@ function openSpecs(person){
       });
       if(!available.length)return '';
       shown+=available.length;count++;
-      return '<section class="choice" style="--cc:'+classColors[id]+'"><h3><img alt="" src="'+asset('img/'+c.icon)+'">'+esc(c.ru)+'</h3>'+available.map(s=>
-        '<a href="'+esc(changingMate?planAddress(slug,mode,{screen:'duo',withMate:true,partner:s.slug}):linkFor(s.slug,mode))+'" data-spec="'+s.slug+'" '+((changingMate?mate:slug)===s.slug?'aria-current="true"':'')+'><img alt="" src="'+asset('img/'+s.icon)+'"><span>'+esc(s.ru)+'</span><small>'+roleText[s.role]+'</small></a>'
+      return '<section class="choice" style="--cc:'+classColors[id]+';--preview:url('+asset('img/realms/small/'+id+'.webp')+')"><h3><img alt="" src="'+asset('img/'+c.icon)+'">'+esc(c.ru)+'</h3>'+available.map(s=>
+        '<a href="'+esc(changingMate?planAddress(slug,mode,{screen:'duo',withMate:true,partner:s.slug}):linkFor(s.slug,mode))+'" data-spec="'+s.slug+'" style="--swatch:'+themeProperties[s.slug].glow+';--shade:'+themeProperties[s.slug].enamel+'" '+((changingMate?mate:slug)===s.slug?'aria-current="true"':'')+'><img alt="" src="'+asset('img/'+s.icon)+'"><span>'+esc(s.ru)+'</span><small>'+roleText[s.role]+'</small></a>'
       ).join('')+'</section>';
     }).join('');
     $('findCount').textContent='Классы '+count+' / 13     ·     Специализации '+shown+' / 40';
