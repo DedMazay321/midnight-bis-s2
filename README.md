@@ -1,6 +1,8 @@
 # WoW Midnight · BiS для всех 40 специализаций
 
-[**Открыть сайт и выбрать специализацию**](https://fury-midnight-bis-s2.frolickingcrest16.chatgpt.site/#specs) · [Воин «Неистовство»](https://fury-midnight-bis-s2.frolickingcrest16.chatgpt.site/?spec=fury-warrior#bis)
+[**Открыть сайт и выбрать специализацию**](https://dedmazay321.github.io/midnight-bis-s2/#specs) · [Воин «Неистовство»](https://dedmazay321.github.io/midnight-bis-s2/?spec=fury-warrior#bis)
+
+[Версия для чтения на GitHub](https://github.com/DedMazay321/midnight-bis-s2/blob/bis/README.md) · Все 40 специализаций без личных отметок.
 
 Справочник по PvE-экипировке для 13 классов во втором сезоне Midnight, патч 12.1.7. На главной открывается воин «Неистовство».
 
@@ -14,7 +16,7 @@
 
 ### Быстрые ссылки для фури-воина
 
-[Общий BiS](https://fury-midnight-bis-s2.frolickingcrest16.chatgpt.site/?spec=fury-warrior#bis) · [М+ и крафт](https://fury-midnight-bis-s2.frolickingcrest16.chatgpt.site/?spec=fury-warrior#mplus) · [Рейды и крафт](https://fury-midnight-bis-s2.frolickingcrest16.chatgpt.site/?spec=fury-warrior#raid)
+[Общий BiS](https://dedmazay321.github.io/midnight-bis-s2/?spec=fury-warrior#bis) · [М+ и крафт](https://dedmazay321.github.io/midnight-bis-s2/?spec=fury-warrior#mplus) · [Рейды и крафт](https://dedmazay321.github.io/midnight-bis-s2/?spec=fury-warrior#raid)
 
 ### Источники
 
